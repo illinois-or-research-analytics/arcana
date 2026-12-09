@@ -52,6 +52,9 @@ highest, per replicate. No hub touches a mutual edge in these networks).
 | 021C chain | 1.01 | 42 to 51 (rises 20%) | 0.42 / 0.25 |
 | 030T transitive | 0.92 | 0.78, dips to 0.56, back to 0.85 | 0.48 / 0.35 |
 
+- `figures/graphlet4_loglog_indegree.png` plots count against in-degree on log-log axes with the fitted slope and a slope-1 reference. Co-citation
+  and chain follow the reference closely; coupling is not a straight line (nearly flat below in-degree about 300, then steeper than the
+  fitted 1.34 above 1,000 and tightly clustered), so its single slope is only a summary; transitive triangles scatter widely around the line at low in-degree.
 - The per-citation rates are not exactly constant. Compared with the replicate noise floor (next paragraph) the drift is real but modest:
   co-citation falls 10% across the bins (noise 0.2%), chain rises 20% (noise 3%), transitive triangles dip by about 30% in the middle bins
   and recover (noise 4%), coupling rises about 9-fold.
@@ -80,4 +83,4 @@ only about 450 hubs per replicate. Differences between conditions smaller than t
 ## Contents
 
 `scripts/graphlet3_hubs.py` (counting), `scripts/test_graphlet3.py` (brute-force check), `scripts/summarize_hubs.py` (quantile table and in-degree-conditioned summary), `scripts/plot_graphlet4_distributions.py` and
-`scripts/plot_graphlet4_by_indegree.py` (figures). Networks (434 MB each) are kept on the cluster in `/projects/illinois/eng/cs/chackoge/illinoiscomputes/arcana/benchmark_1_v4/r{0,1,2}/output/` (jobs 13108820 to 13108822); the graphlet run was job 13110699, files `bench1v4_*` in `.../arcana/graphlet3/`.
+`scripts/plot_graphlet4_by_indegree.py` and `scripts/plot_graphlet4_loglog.py` (figures). Networks (434 MB each) are kept on the cluster in `/projects/illinois/eng/cs/chackoge/illinoiscomputes/arcana/benchmark_1_v4/r{0,1,2}/output/` (jobs 13108820 to 13108822); the graphlet run was job 13110699, files `bench1v4_*` in `.../arcana/graphlet3/`.
