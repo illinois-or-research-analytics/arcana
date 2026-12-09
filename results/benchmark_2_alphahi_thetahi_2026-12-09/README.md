@@ -28,15 +28,15 @@ Benchmark 1 mean, and the Benchmark 2 relative range between replicates:
 
 | graphlet | ratio across the bins | Benchmark 2 replicate range, median over bins (max) |
 |---|---|---|
-| 021D co-citation | 1.04 to 1.13 | 0.4% (1.2%) |
-| 021U coupling | 0.74 (lowest bin), 0.89 to 1.01 above | 2.4% (7.7%) |
-| 021C chain | 1.5 to 1.9 | 1.4% (9.7%) |
-| 030T transitive | 4.3 to 5.8 | 1.0% (2.5%) |
+| 021D co-citation | 1.04 to 1.13 | 0.6% (1.4%) |
+| 021U coupling | 0.74 (lowest bin), 0.89 to 1.01 above | 4.6% (8.0%) |
+| 021C chain | 1.5 to 1.9 | 1.8% (7.6%) |
+| 030T transitive | 4.3 to 5.8 | 1.7% (4.2%) |
 
 - Transitive triangles per citation are 4 to 6 times those of Benchmark 1 in every bin, with replicate ranges of 1 to 3%: much more triadic closure.
 - Chain counts per citation are 1.5 to 1.9 times higher, outside the replicate ranges of both conditions.
 - Co-citation per citation is 4 to 13% higher; the replicate ranges are well under 2%, so the difference is real although small.
-- Coupling is lower at low in-degree (ratio 0.74 in the lowest bin, against replicate ranges of a few percent) and about equal above in-degree 1,600.
+- Coupling is lower at low in-degree (ratio 0.74 in the lowest bin, against replicate ranges of up to 8%) and closer to Benchmark 1 above (0.89 to 1.01).
 - The in-degree tail is lighter (fewer nodes above 100, smaller maxima), which is why the unconditioned co-citation and coupling distributions sit
   below Benchmark 1 while the transitive distribution sits above it.
 
