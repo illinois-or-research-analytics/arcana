@@ -44,8 +44,9 @@ All summary statistics: `data/bench1_r*_hub_graphlet_summary.csv`. Figure: `figu
   nodes (they come from the seed data). 1,073 of the 28,265 hubs in r0 are an endpoint of a mutual edge or adjacent to one; these are
   marked `touches_mutual_edge`. Triples containing a mutual pair are miscounted; for a hub adjacent to a mutual pair that is at most one
   triad per pair, for the few hubs that are themselves an endpoint it can be more. Exclude the flagged hubs for exact counts.
-- **Missing id.** Node id 15722 is absent from the seed nodelist itself (26,686 seed rows, largest id 26,686) and has no edges. It is
-  treated as an isolated node.
+- **Missing id.** Node id 15722 does not exist: it is absent from the seed nodelist (26,686 seed rows, largest id 26,686) and from
+  every edge. It is not an isolated node (the v3 seed has none: every seed node has at least one edge). Node ids are therefore
+  0 to 1,208,027 with one gap, and the counting code sizes its arrays to the largest id, leaving an empty slot for the gap.
 - **Validation.** The counts were checked against a brute-force enumeration of all 3-node subsets on three random citation-style
   graphs (`scripts/test_graphlet3.py`): all orbit counts matched.
 - One benchmark, three replicates, one seed set.

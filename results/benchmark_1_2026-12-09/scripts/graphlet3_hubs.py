@@ -64,7 +64,7 @@ if __name__ == "__main__":
     edgelist, nodelist, prefix = sys.argv[1:4]; thr = int(sys.argv[4]) if len(sys.argv) > 4 else 100
     nl = pd.read_csv(nodelist, usecols=["node_id", "in_degree", "out_degree"]); n = int(nl.node_id.max()) + 1
     missing = sorted(set(range(n)) - set(nl.node_id))
-    print("node ids absent from the nodelist (treated as isolated):", missing[:10], flush=True)
+    print("node ids absent from the nodelist (not nodes; they get an empty slot in the arrays):", missing[:10], flush=True)
     A = load_adjacency(edgelist, n); ck = checks(A); print("checks", ck, flush=True)
     inn = np.diff(A.T.tocsr().indptr); assert (inn == nl.set_index("node_id").in_degree.reindex(range(n)).fillna(0).astype(int).values).all(), "in-degree differs from nodelist"
     hubs = np.where(inn >= thr)[0]; print("hubs", len(hubs), "of", n, flush=True)
