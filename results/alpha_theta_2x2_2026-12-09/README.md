@@ -98,3 +98,26 @@ with alpha 0.95) and are drawn at 1. The 10001+ bin holds few nodes (254, 286, 7
 Medians per node in the lowest bin (in-degree 0-10): coupling is about 23,000 and 28,000 with random alpha (theta 50, 1e6) and about 900 and 3,800 with alpha 0.95
 (theta 1e6, 50), co-citation about 150 to 190 in all four; the baseline has median transitive 4, against 18 to 42 in the others. Coupling for
 these nodes counts shared references, not citations received, so it reflects what the node cites, not how often it is cited.
+
+## Seed and agent nodes (paired boxplots)
+
+`figures/graphlet4_boxplots_seed_agent.png` (`scripts/plot_boxplots_seed_agent.py`; per-box numbers in `data/boxplot_seed_agent_summary.csv`) splits the nodes by the
+`type` column of the nodelist: `seed` is exactly node_id 0 to 26,686 and `agent` is every later id (checked in four networks). Rows are the four graphlets, columns the
+four conditions, the dark box is the seed nodes and the light box the agent nodes, replicates pooled. The low bins were sampled again separately for the two types
+(`scripts/graphlet_lowbins_sample_by_type.py`, `data/lowbins_sample_by_type/`, jobs 13117125 to 13117136, up to 5,000 per stratum per replicate; seed nodes in the 0-10 bin
+number 3,300 to 5,200 per replicate, so those are mostly complete). The 10001+ bin has only 6 to 8 seed nodes (pooled), too few to draw.
+
+- **Co-citation** is the same for seed and agent nodes in every bin and condition.
+- **Coupling at low in-degree separates the two types, and the separation depends on alpha.** The seed nodes have a median coupling of 18,000 to 30,000 at in-degree
+  up to 10 in all four conditions: their reference lists come from the seed data and are the same in every run. The agent nodes depend on the condition: 23,000 to 28,000 with random alpha (about as
+  high as the seed nodes, and higher at in-degree 11 and above) but 3,700 with alpha 0.95 and theta 50 and 900 with alpha 0.95 and theta 1e6, 6 to 33 times lower than the seed nodes.
+- **Chain and transitive counts** are higher for seed nodes than for agent nodes from in-degree 101 up (about 1.5 to 2 times, in most conditions), and similar at low in-degree.
+
+### Why coupling is the largest count in every panel
+
+For a node v, `coupling_pairs` is the sum, over the papers v cites, of the number of other papers citing the same paper, while `cocitation_pairs` is the sum, over the papers citing v,
+of the number of other papers each of them cites. The first depends on the in-degrees of the cited papers, the second on the out-degrees of the citing papers.
+Cited papers are not typical papers: the mean in-degree of the end point of a random edge (sum of in-degree squared over sum of in-degree) is 1,756 in the baseline, 2,277 with theta off,
+622 with alpha 0.95 and 295 with alpha 0.95 and theta off, against a mean in-degree of 18.8. The corresponding mean out-degree of the start point of an edge is 25.2 in all four,
+which gives the 24.2 co-cited pairs per citation. A node with about 19 references therefore gets thousands of coupled pairs and about 24 co-cited pairs per citation received. The ranking of
+the conditions by the size-biased in-degree (theta off, random alpha > baseline > alpha 0.95 theta 50 > alpha 0.95 theta off) is the ranking of the coupling medians at low in-degree.

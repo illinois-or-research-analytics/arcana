@@ -1,0 +1,5 @@
+in_degree_bin,type,nodes,sampled
+0-10,seed,3276,3276
+0-10,agent,646236,5000
+11-100,seed,21029,5000
+11-100,agent,516333,5000
