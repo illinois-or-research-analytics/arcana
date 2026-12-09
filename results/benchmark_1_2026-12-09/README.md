@@ -1,13 +1,13 @@
 # Benchmark 1: directed 3-node graphlets of hub nodes (2026-12-09)
 
 **Benchmark 1** is three replicates of the baseline model: `alpha=-1` (random per agent), random generator selection
-(`non_random_generator_probability=0`), growth rate 0.1, 40 cycles, the `mf_seed_v3` seed network
-(`inputs/mf_seed_v3`), `unbinned_age_sampling=true`, `theta=50` with Leiden CPM 0.01 labels, all four scoring weights 0.25.
-Code: ARCANA v1.1-frozen. Each network has 1,208,027 nodes and 22.66 to 22.70 million edges.
+(`non_random_generator_probability=0`), growth rate 0.1, 40 cycles, the `mf_seed_v4` seed network
+(`inputs/mf_seed_v4`: the v3 seed with one edge removed from each of its 55 mutual pairs, so it is acyclic; Leiden labels recomputed on v4), `unbinned_age_sampling=true`, `theta=50` with Leiden CPM 0.01 labels, all four scoring weights 0.25.
+Code: ARCANA v1.1-frozen. Each network has 1,208,027 nodes and 22.66 to 22.67 million edges.
 
 ## What was computed
 
-For every node with in-degree at least 100 (28,265, 28,806 and 28,816 nodes in the three replicates) the number of
+For every node with in-degree at least 100 (28,752, 28,724 and 28,921 nodes in the three replicates) the number of
 **induced** directed 3-node graphlets it takes part in. An edge s -> t means s cites t. A citation graph has no cycles,
 so four connected 3-node graphlets occur:
 
@@ -31,10 +31,10 @@ for the top 1% of hubs (maximum 5 x 10^8).
 
 | graphlet | median | 90th percentile | 99th percentile | max |
 |---|---|---|---|---|
-| 021D co-citation | 4,380 / 4,398 / 4,370 | 15,199 / 14,640 / 14,853 | 105,190 / 100,511 / 100,571 | 708,568 / 911,723 / 814,720 |
-| 021U coupling | 63,824 / 64,871 / 63,278 | 268,575 / 261,044 / 259,746 | 10.9M / 10.0M / 9.8M | 522M / 904M / 706M |
-| 021C chain | 8,237 / 8,131 / 8,082 | 33,950 / 33,519 / 33,016 | 247,615 / 230,709 / 238,633 | 3.7M / 5.0M / 2.7M |
-| 030T transitive | 148 / 147 / 146 | 552 / 543 / 543 | 4,522 / 4,488 / 4,435 | 227,529 / 229,282 / 228,531 |
+| 021D co-citation | 4,388 / 4,414 / 4,400 | 14,858 / 14,989 / 14,914 | 101,174 / 101,323 / 105,265 | 766,466 / 907,482 / 870,462 |
+| 021U coupling | 64,674 / 67,358 / 64,040 | 259,626 / 269,611 / 262,693 | 10.1M / 9.9M / 10.6M | 636M / 936M / 869M |
+| 021C chain | 8,151 / 8,107 / 8,092 | 33,118 / 33,307 / 32,891 | 245,288 / 241,043 / 245,662 | 2.7M / 4.1M / 4.6M |
+| 030T transitive | 145 / 148 / 148 | 533 / 537 / 542 | 4,532 / 4,565 / 4,336 | 228,208 / 229,462 / 227,652 |
 
 The medians and 90th percentiles agree between replicates to within 1 to 4 percent; the 99th percentile and the maximum vary more.
 All summary statistics: `data/bench1_r*_hub_graphlet_summary.csv`. Figure: `figures/graphlet4_distributions.png`.
@@ -42,29 +42,28 @@ All summary statistics: `data/bench1_r*_hub_graphlet_summary.csv`. Figure: `figu
 ## Conditioning on in-degree
 
 Because the counts track in-degree, the hubs were also grouped into doubling in-degree bins (`data/graphlet_by_indegree_bin.csv`,
-`figures/graphlet4_by_indegree.png`; hubs touching a mutual edge excluded, replicates pooled; 16,000 to 16,600 hubs fall in the
-lowest bin and about 420 in the highest, per replicate).
+`figures/graphlet4_by_indegree.png`; replicates pooled; about 17,000 hubs fall in the lowest bin and about 450 in the
+highest, per replicate. No hub touches a mutual edge in these networks).
 
 | graphlet | slope of log count on log in-degree | median count per unit of in-degree, lowest to highest bin | spread of log10 count: overall / within bins |
 |---|---|---|---|
 | 021D co-citation | 0.96 | 25 to 23 (flat) | 0.34 / 0.12 |
-| 021U coupling | 1.34 | 320 to 2,700 (rising) | 0.55 / 0.25 |
-| 021C chain | 1.01 | 42 to 50 (flat) | 0.42 / 0.25 |
-| 030T transitive | 0.93 | 0.8 to 0.6 to 0.8 (flat) | 0.47 / 0.32 |
+| 021U coupling | 1.34 | 320 to 2,800 (rising) | 0.54 / 0.25 |
+| 021C chain | 1.01 | 42 to 51 (flat) | 0.42 / 0.25 |
+| 030T transitive | 0.92 | 0.8 to 0.8 (flat) | 0.48 / 0.35 |
 
-- Co-citation is proportional to in-degree (about 23 to 25 per citation received, the mean out-degree of a citer less one): once in-degree is fixed, 10th to 90th percentile differ by only a factor of 1.4. It carries almost nothing beyond in-degree.
-- Chain is also proportional to in-degree (about 42 to 50 per citation).
+- Co-citation is proportional to in-degree (about 23 to 25 per citation received, the mean out-degree of a citer less one): once in-degree is fixed, 10th to 90th percentile differ by only a factor of about 1.2 (averaged over the bins). It carries almost nothing beyond in-degree.
+- Chain is also proportional to in-degree (about 42 to 51 per citation).
 - Coupling grows faster than in-degree (slope 1.34): the node-as-shared-reference term grows with the square of the in-degree.
-- Transitive triangles are proportional to in-degree too, but keep the most spread within a bin (10th to 90th percentile differ by a factor of about 8): the most information beyond in-degree.
+- Transitive triangles are proportional to in-degree too, but keep the most spread within a bin (10th to 90th percentile differ by a factor of about 6, averaged over the bins): the most information beyond in-degree.
 
 ## Caveats
 
-- **Mutual edges.** The formulas assume a citation DAG. Each seed-derived network contains 110 mutual edges (55 pairs), all between seed
-  nodes (they come from the seed data). 1,073 of the 28,265 hubs in r0 are an endpoint of a mutual edge or adjacent to one; these are
-  marked `touches_mutual_edge`. Triples containing a mutual pair are miscounted; for a hub adjacent to a mutual pair that is at most one
-  triad per pair, for the few hubs that are themselves an endpoint it can be more. Exclude the flagged hubs for exact counts.
+- **Mutual edges.** The formulas assume a citation DAG. The v3 seed contained 110 mutual edges (55 same-year pairs); `mf_seed_v4` removes one
+  edge of each pair, and the networks grown from v4 contain none, so no hub is flagged (`touches_mutual_edge` is false for all) and the counts
+  are exact. An earlier run on v3 networks had about 1,000 hubs per replicate adjacent to a mutual pair; those results were replaced by this run.
 - **Missing id.** Node id 15722 does not exist: it is absent from the seed nodelist (26,686 seed rows, largest id 26,686) and from
-  every edge. It is not an isolated node (the v3 seed has none: every seed node has at least one edge). It is most likely the one isolated node that was dropped when the v3 seed was cleaned, with the remaining ids not renumbered. Node ids are therefore
+  every edge. It is not an isolated node (the seed has none: every seed node has at least one edge). It is most likely the one isolated node that was dropped when the seed was cleaned, with the remaining ids not renumbered. Node ids are therefore
   0 to 1,208,027 with one gap, and the counting code sizes its arrays to the largest id, leaving an empty slot for the gap.
 - **Validation.** The counts were checked against a brute-force enumeration of all 3-node subsets on three random citation-style
   graphs (`scripts/test_graphlet3.py`): all orbit counts matched.
@@ -72,6 +71,5 @@ lowest bin and about 420 in the highest, per replicate).
 
 ## Contents
 
-`scripts/graphlet3_hubs.py` (counting), `scripts/test_graphlet3.py` (brute-force check), `scripts/plot_graphlet4_distributions.py`
-(figure). Networks (434 MB each) are kept on the cluster in `/projects/illinois/eng/cs/chackoge/illinoiscomputes/arcana/benchmark_1/r{0,1,2}/output/`;
-the run used job 13108521 and the files in `.../arcana/graphlet3/`.
+`scripts/graphlet3_hubs.py` (counting), `scripts/test_graphlet3.py` (brute-force check), `scripts/summarize_hubs.py` (quantile table and in-degree-conditioned summary), `scripts/plot_graphlet4_distributions.py` and
+`scripts/plot_graphlet4_by_indegree.py` (figures). Networks (434 MB each) are kept on the cluster in `/projects/illinois/eng/cs/chackoge/illinoiscomputes/arcana/benchmark_1_v4/r{0,1,2}/output/` (jobs 13108820 to 13108822); the graphlet run was job 13110699, files `bench1v4_*` in `.../arcana/graphlet3/`.
