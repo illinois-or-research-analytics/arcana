@@ -22,9 +22,10 @@ Each node therefore has a feature vector of length 4 (`data/bench1_r*_hub_graphl
 triples containing the node in which the other two nodes are **not** linked to each other (induced); a co-citation pair that is
 also linked is a 030T, not a 021D. A node can appear in a graphlet in different positions (orbits); the 10 orbit counts and
 the usual non-induced co-citation and coupling pair counts and distinct-partner counts are in
-`data/bench1_r*_hub_graphlets_full.csv.gz`. The 021D and 021U totals mix positions: for a hub the 021D count is mostly the node
-being co-cited (leaf), and the 021U count is dominated by the node being the shared reference (centre), which grows
-as the square of its in-degree.
+`data/bench1_r*_hub_graphlets_full.csv.gz`. The 021D and 021U totals mix positions: for a typical hub 97% of the 021D count is the node
+being co-cited (leaf), while about a third of the 021U count is the node being the shared reference (centre) and the rest is the node
+as one of two coupled citers; the centre position grows as the square of the in-degree and makes up essentially all of the 021U count
+for the top 1% of hubs (maximum 5 x 10^8).
 
 ## Result (quantiles over hub nodes, replicates r0 / r1 / r2)
 
