@@ -779,6 +779,10 @@ bool ABM::ValidateArguments() {
       "generator_pool_min_agent_share: " +
           std::to_string(this->generator_pool_min_agent_share),
       Log::info);
+  this->logger.WriteToLogFile(
+      std::string("generator_pool_latch: ") +
+          (this->generator_pool_latch ? "true" : "false"),
+      Log::info);
   if (this->null_cartel) {
     this->logger.WriteToLogFile("Using a null cartel model", Log::info);
   } else {
@@ -1131,12 +1135,23 @@ void ABM::RunSimulationLoop() {
             std::to_string(eligible_agent_generator_nodes.size()) + " of " +
             std::to_string(eligible_generator_nodes.size()) +
             " eligible generators are agents";
-        if (!agent_generator_nodes.empty() &&
+        const bool share_reached =
+            !agent_generator_nodes.empty() &&
             eligible_agent_generator_nodes.size() >=
                 this->generator_pool_min_agent_share *
-                    eligible_generator_nodes.size()) {
+                    eligible_generator_nodes.size();
+        // generator_pool_latch: once switched on, the agents-only pool is kept
+        // even if the share later dips below the minimum.
+        if (share_reached ||
+            (this->generator_pool_latch && this->generator_pool_latched &&
+             !agent_generator_nodes.empty())) {
+          if (this->generator_pool_latch && !this->generator_pool_latched) {
+            this->generator_pool_latched = true;
+          }
           this->logger.WriteToLogFile(
-              pool_prefix + share_text + ", using agents only", Log::info);
+              pool_prefix + share_text + ", using agents only" +
+                  (share_reached ? "" : " (latched: share below the minimum)"),
+              Log::info);
           eligible_generator_nodes = eligible_agent_generator_nodes;
         } else if (agent_generator_nodes.empty()) {
           this->logger.WriteToLogFile(

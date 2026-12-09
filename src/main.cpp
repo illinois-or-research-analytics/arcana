@@ -235,6 +235,9 @@ int main(int argc, char *argv[]) {
   // this share of it.
   double generator_pool_min_agent_share =
       reader.GetReal("Agent", "generator_pool_min_agent_share", 0.1);
+  // Optional: once the agents-only pool has been switched on, it stays on for the rest of the run.
+  bool generator_pool_latch =
+      reader.GetBoolean("Agent", "generator_pool_latch", false);
   std::string start_from_checkpoint_string =
       reader.Get("Environment", "start_from_checkpoint", "");
   bool start_from_checkpoint = false;
@@ -334,6 +337,7 @@ int main(int argc, char *argv[]) {
   config.generator_eligibility = generator_eligibility;
   config.generator_pool = generator_pool;
   config.generator_pool_min_agent_share = generator_pool_min_agent_share;
+  config.generator_pool_latch = generator_pool_latch;
   config.growth_rate = growth_rate;
   config.num_cycles = num_cycles;
   config.same_year_citations = same_year_citations;

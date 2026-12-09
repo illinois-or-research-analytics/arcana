@@ -73,6 +73,8 @@ struct SimulationConfig {
   std::string generator_pool;
   // agents-only filtering of the eligible set applies once agents are at least this share of it
   double generator_pool_min_agent_share;
+  // once the agents-only pool has been switched on it stays on for the rest of the run
+  bool generator_pool_latch = false;
   double growth_rate;
   int num_cycles;
   double same_year_citations;
@@ -187,6 +189,7 @@ public:
         generator_eligibility(config.generator_eligibility),
         generator_pool(config.generator_pool),
         generator_pool_min_agent_share(config.generator_pool_min_agent_share),
+        generator_pool_latch(config.generator_pool_latch),
         growth_rate(config.growth_rate),
         num_cycles(config.num_cycles),
         same_year_citations(config.same_year_citations),
@@ -688,6 +691,10 @@ protected:
   std::string generator_pool;
   // agents-only filtering of the eligible set applies once agents are at least this share of it
   double generator_pool_min_agent_share;
+  // once the agents-only pool has been switched on it stays on for the rest of the run (generator_pool_latch)
+  bool generator_pool_latch;
+  // set the first year the agents-only pool is used; only read when generator_pool_latch is true
+  bool generator_pool_latched = false;
   double growth_rate;
   int num_cycles;
   double same_year_citations;
