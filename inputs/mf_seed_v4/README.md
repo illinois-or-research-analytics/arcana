@@ -20,7 +20,8 @@ row order of the remaining edges is that of v3, and no node was removed.
 **Node ids** are the same as in v3: 0 to 26,686 with id 15722 absent (see the v3 README). Provenance is as for v3: derived from Dimensions
 data, integer ids only, no identifiers; the id map is not released.
 
-**Other input files.** The recency table, out-degree bag, author-count bag and Leiden community labels used with v3
-(`mf_seed_v3/` on the cluster) were computed on v3 and are unchanged; they apply to v4 as they stand (the labels are not recomputed on v4).
+**Other input files.** The Leiden community labels were recomputed on v4 (`leiden_cpm/`, same procedure as v3, `seed=1`; see its README).
+The recency table, out-degree bag and author-count bag used with v3 (`mf_seed_v3/` on the cluster) were computed on v3 and are unchanged;
+they are distributions, and 55 removed edges change them negligibly, so they apply to v4 as they stand.
 
 `MD5SUMS` holds the checksums (`md5sum -c MD5SUMS`). On the Illinois Campus Cluster v4 is in `/projects/illinois/eng/cs/chackoge/mf_seed_v4/`.
