@@ -47,15 +47,23 @@ highest, per replicate. No hub touches a mutual edge in these networks).
 
 | graphlet | slope of log count on log in-degree | median count per unit of in-degree, lowest to highest bin | spread of log10 count: overall / within bins |
 |---|---|---|---|
-| 021D co-citation | 0.96 | 25 to 23 (flat) | 0.34 / 0.12 |
+| 021D co-citation | 0.96 | 25 to 23 (falls 10%) | 0.34 / 0.12 |
 | 021U coupling | 1.34 | 320 to 2,800 (rising) | 0.54 / 0.25 |
-| 021C chain | 1.01 | 42 to 51 (flat) | 0.42 / 0.25 |
-| 030T transitive | 0.92 | 0.8 to 0.8 (flat) | 0.48 / 0.35 |
+| 021C chain | 1.01 | 42 to 51 (rises 20%) | 0.42 / 0.25 |
+| 030T transitive | 0.92 | 0.78, dips to 0.56, back to 0.85 | 0.48 / 0.35 |
 
+- The per-citation rates are not exactly constant. Compared with the replicate noise floor (next paragraph) the drift is real but modest:
+  co-citation falls 10% across the bins (noise 0.2%), chain rises 20% (noise 3%), transitive triangles dip by about 30% in the middle bins
+  and recover (noise 4%), coupling rises about 9-fold.
 - Co-citation is proportional to in-degree (about 23 to 25 per citation received, the mean out-degree of a citer less one): once in-degree is fixed, 10th to 90th percentile differ by only a factor of about 1.2 (averaged over the bins). It carries almost nothing beyond in-degree.
 - Chain is also proportional to in-degree (about 42 to 51 per citation).
 - Coupling grows faster than in-degree (slope 1.34): the node-as-shared-reference term grows with the square of the in-degree.
 - Transitive triangles are proportional to in-degree too, but keep the most spread within a bin (10th to 90th percentile differ by a factor of about 6, averaged over the bins): the most information beyond in-degree.
+
+**Replicate noise floor.** `data/graphlet_by_indegree_bin_replicates.csv` gives the median count per unit of in-degree in each bin for each
+replicate. The relative range between replicates (max minus min over the mean) is a median of 0.2% (max 0.5%) for co-citation, 3.1% (7.4%)
+for chain, 3.8% (5.2%) for coupling and 4.1% (12.3%) for transitive triangles; the largest transitive value is in the 3200+ bin, which holds
+only about 450 hubs per replicate. Differences between conditions smaller than these are not distinguishable from replicate noise.
 
 ## Caveats
 

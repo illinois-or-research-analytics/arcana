@@ -28,3 +28,15 @@ for g in G:
     ra = d[g] / d.in_degree
     print(g, "per-degree lowest->highest", round(r(x), 1), round(r(y), 1), "10-90 ratio within bin (mean):",
           round(np.mean([ (b[g]/b.in_degree).quantile(.9)/(b[g]/b.in_degree).quantile(.1) for _, b in d.groupby("bin", observed=True)]), 1))
+
+# replicate noise floor: median count per unit of in-degree in each bin, per replicate
+nf = []
+dd = pd.concat([x.assign(rep=r) for r, x in full.items()]); dd = dd[~dd.touches_mutual_edge]
+dd["bin"] = pd.cut(dd.in_degree, edges, right=False, labels=labels)
+for g in G:
+    for b in labels:
+        m = [(x[g] / x.in_degree).median() for _, x in dd[dd.bin == b].groupby("rep")]
+        nf.append(dict(graphlet=g, in_degree_bin=b, r0=m[0], r1=m[1], r2=m[2], max_over_min=max(m) / min(m), rel_range_pct=100 * (max(m) - min(m)) / np.mean(m)))
+nf = pd.DataFrame(nf).round(3); nf.to_csv("data/graphlet_by_indegree_bin_replicates.csv", index=False)
+print(nf.to_string())
+print(nf.groupby("graphlet").rel_range_pct.agg(["median", "max"]).round(1))
