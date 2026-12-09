@@ -129,6 +129,18 @@ candidates, and a new paper inherits its generator's cluster.
 If the eligible set is empty in a year, the random draw is used instead. Seeds are ranked by their own fitness (1 unless
 the nodelist says otherwise) when the eligible set is built, as in citation scoring.
 
+**Delaying the agents-only pool.** There is no option for a start year. With `generator_pool=agents_eligible` or `agents`,
+`generator_pool_min_agent_share` acts as the delay: the check is made every simulated year, and the agents-only pool is
+used in a year only if agents are at least that share of that year's eligible set (the unfiltered set is used otherwise).
+A higher share switches the pool on later. The switch year is not set directly: it follows from how fast agents build up in
+the recency window, so read it from the log, which has one line per year saying "using agents only" or "below the minimum
+share, using the unfiltered set". Because the check is repeated, a run can switch back to the unfiltered set if the share
+later falls below the threshold.
+
+**`recency_threshold` and age sampling.** The recency window applies only to the choice of generator. It is the same with
+`unbinned_age_sampling` on or off, which changes only how the generator's neighbourhood is sampled for citations; the ages
+of those cited nodes are not limited by `recency_threshold`.
+
 ### 4.6 `[Agent]`: authors and cartels
 
 | Key | Default | Meaning |
