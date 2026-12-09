@@ -66,7 +66,7 @@ node) incidences, so they are weighted by co-citation strength. From the orbit c
 to co-citation or to coupling alone. The induced counts 021D and 021U are the unclosed parts. The total number of co-cited pairs per citation is the
 same in the random-alpha and alpha 0.95 cells (24.4 against 24.2 in the 200-399 bin at theta 50).
 
-Median over nodes of the closed fraction, mean of three replicate medians (`data/closure_fractions_by_bin.csv`, `figures/closure_fractions.png`);
+Median over nodes of the closed fraction, mean of three replicate medians (`data/closure_fractions_by_bin.csv`, `figures/closure_fractions.png`, `figures/graphlet4_boxplots_by_indegree.png` (boxplots of the four counts by in-degree bin, one panel per condition, replicates pooled; whiskers 5th to 95th percentile; `scripts/plot_boxplots.py`));
 range over bins, lowest to highest in-degree bin:
 
 | cell | closed share of co-cited pairs | closed share of coupled pairs |
