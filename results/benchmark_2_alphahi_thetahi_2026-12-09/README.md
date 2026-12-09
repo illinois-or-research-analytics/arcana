@@ -1,45 +1,45 @@
 # Benchmark 2 `alphahi_thetahi`: alpha 0.95, theta 1,000,000 (2026-12-09)
 
-One run of the model with the settings of [Benchmark 1](../benchmark_1_2026-12-09/README.md) except `alpha=0.95` (was -1, random per agent) and
+Three replicates of the model with the settings of [Benchmark 1](../benchmark_1_2026-12-09/README.md) except `alpha=0.95` (was -1, random per agent) and
 `theta=1000000` (was 50: cluster-aware citing switched off). Seed `mf_seed_v4`, random generator selection, growth rate 0.1, 40 cycles,
-`unbinned_age_sampling=true`, ARCANA v1.1-frozen. The network has 1,208,027 nodes and 22,673,235 edges. Slurm job 13111164; graphlet job 13111165
-(`graphlet3_nodes.py`, same method as Benchmark 1). The network is kept on the cluster in
-`/projects/illinois/eng/cs/chackoge/illinoiscomputes/arcana/benchmark_2_alphahi_thetahi/run/output/`.
-
-**Single run.** There is no replicate noise floor for this condition; the Benchmark 1 replicate spread is used as a stand-in, which assumes the
-run-to-run spread is similar here.
+`unbinned_age_sampling=true`, ARCANA v1.1-frozen. Each network has 1,208,027 nodes and 22.67 million edges (22,673,235 / 22,673,182 / 22,669,828).
+Slurm jobs 13111164, 13111302, 13111304 (r0 to r2); graphlet jobs 13111165, 13111303, 13111305 (`graphlet3_nodes.py`, same method as Benchmark 1).
+The networks are kept on the cluster in `/projects/illinois/eng/cs/chackoge/illinoiscomputes/arcana/benchmark_2_alphahi_thetahi/{run,run_r1,run_r2}/output/`
+(`run` is r0).
 
 ## Result
 
-21,536 nodes have in-degree at least 100 (Benchmark 1: 28,724 to 28,921); the largest in-degree is 30,641 (Benchmark 1: 35,676 to 43,262). None touches
-a mutual edge. Quantiles of the four graphlet counts (Benchmark 2 | Benchmark 1 replicates r0 / r1 / r2):
+21,536 / 21,210 / 21,604 nodes have in-degree at least 100 (Benchmark 1: 28,724 to 28,921); the largest in-degree is about 30,500 to 30,600
+(Benchmark 1: 35,676 to 43,262). No node touches a mutual edge. Quantiles of the four graphlet counts (replicates r0 / r1 / r2):
 
 | graphlet | median | 90th percentile | 99th percentile |
 |---|---|---|---|
-| 021D co-citation | 3,905 &#124; 4,388 / 4,414 / 4,400 | 9,287 &#124; 14,858 / 14,989 / 14,914 | 43,206 &#124; 101,174 / 101,323 / 105,265 |
-| 021U coupling | 39,270 &#124; 64,674 / 67,358 / 64,040 | 101,120 &#124; 259,626 / 269,611 / 262,693 | 1.4M &#124; 10.1M / 9.9M / 10.6M |
-| 021C chain | 10,906 &#124; 8,151 / 8,107 / 8,092 | 28,841 &#124; 33,118 / 33,307 / 32,891 | 137,005 &#124; 245,288 / 241,043 / 245,662 |
-| 030T transitive | 640 &#124; 145 / 148 / 148 | 1,227 &#124; 533 / 537 / 542 | 5,782 &#124; 4,532 / 4,565 / 4,336 |
+| 021D co-citation | 3,905 / 3,898 / 3,895 | 9,287 / 9,319 / 9,181 | 43,206 / 45,286 / 42,311 |
+| 021U coupling | 39,270 / 41,355 / 39,542 | 101,120 / 107,713 / 100,390 | 1.44M / 1.63M / 1.48M |
+| 021C chain | 10,906 / 10,868 / 10,794 | 28,841 / 28,841 / 28,508 | 137,005 / 148,435 / 129,380 |
+| 030T transitive | 640 / 643 / 637 | 1,227 / 1,225 / 1,219 | 5,782 / 6,349 / 5,797 |
 
-The log-log slopes of count on in-degree are 0.99 (co-citation), 1.39 (coupling), 1.06 (chain) and 0.80 (transitive), against 0.96, 1.34, 1.01 and
-0.92 in Benchmark 1.
+Benchmark 1 medians for comparison: 4,388 to 4,414 (co-citation), 64,040 to 67,358 (coupling), 8,092 to 8,151 (chain), 145 to 148 (transitive).
+The log-log slopes of count on in-degree are 0.99, 1.38 to 1.39, 1.05 to 1.06 and 0.80 in all three replicates (co-citation, coupling, chain,
+transitive), against 0.96, 1.33 to 1.34, 1.01 to 1.02 and 0.91 to 0.93 in Benchmark 1.
 
-Per unit of in-degree, within in-degree bins (`data/compare_by_indegree_bin.csv`, ratio of Benchmark 2 to the mean of the Benchmark 1 replicate medians):
+Per unit of in-degree, within in-degree bins (`data/compare_by_indegree_bin.csv`): ratio of the Benchmark 2 mean of the three replicate medians to the
+Benchmark 1 mean, and the Benchmark 2 relative range between replicates:
 
-| graphlet | ratio across the bins | Benchmark 1 noise floor |
+| graphlet | ratio across the bins | Benchmark 2 replicate range, median over bins (max) |
 |---|---|---|
-| 021D co-citation | 1.04 to 1.14 | 0.2% |
-| 021U coupling | 0.72 (lowest bin), 0.89 to 0.97 above | 1 to 5% |
-| 021C chain | 1.5 to 1.9 | 3% |
-| 030T transitive | 4.2 to 5.8 | 4% |
+| 021D co-citation | 1.04 to 1.13 | 0.4% (1.2%) |
+| 021U coupling | 0.74 (lowest bin), 0.89 to 1.01 above | 2.4% (7.7%) |
+| 021C chain | 1.5 to 1.9 | 1.4% (9.7%) |
+| 030T transitive | 4.3 to 5.8 | 1.0% (2.5%) |
 
-- The transitive-triangle count per citation is 4 to 6 times that of Benchmark 1 in every bin, far outside the noise: much more triadic closure.
-- The chain count per citation is 1.5 to 1.9 times higher.
-- Co-citation is 4 to 14% higher per citation, small but well above its noise.
-- Coupling is lower at low in-degree (0.72 in the lowest bin) and about equal at high in-degree.
-- The in-degree tail is lighter (fewer and smaller nodes above 100), which is why the unconditioned distributions of co-citation and coupling sit
-  below Benchmark 1 while transitive sits above it.
+- Transitive triangles per citation are 4 to 6 times those of Benchmark 1 in every bin, with replicate ranges of 1 to 3%: much more triadic closure.
+- Chain counts per citation are 1.5 to 1.9 times higher, outside the replicate ranges of both conditions.
+- Co-citation per citation is 4 to 13% higher; the replicate ranges are well under 2%, so the difference is real although small.
+- Coupling is lower at low in-degree (ratio 0.74 in the lowest bin, against replicate ranges of a few percent) and about equal above in-degree 1,600.
+- The in-degree tail is lighter (fewer nodes above 100, smaller maxima), which is why the unconditioned co-citation and coupling distributions sit
+  below Benchmark 1 while the transitive distribution sits above it.
 
-Figures: `figures/graphlet4_compare_distributions.png`, `figures/graphlet4_compare_by_indegree.png`. Scripts: `scripts/plot_compare.py`,
-`scripts/graphlet3_nodes.py` (copy of the counting script). Data: `data/bench2_graphlets4.csv`, `data/bench2_graphlet_summary.csv`,
-`data/bench2_graphlets_full.csv.gz`.
+Figures: `figures/graphlet4_compare_distributions.png`, `figures/graphlet4_compare_by_indegree.png` (the replicate bands are narrower than the lines).
+Scripts: `scripts/plot_compare.py`, `scripts/graphlet3_nodes.py` (copy of the counting script). Data: `data/bench2_r{0,1,2}_graphlets4.csv`,
+`..._graphlet_summary.csv`, `..._graphlets_full.csv.gz`.
