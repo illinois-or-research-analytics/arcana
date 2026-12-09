@@ -66,7 +66,7 @@ node) incidences, so they are weighted by co-citation strength. From the orbit c
 to co-citation or to coupling alone. The induced counts 021D and 021U are the unclosed parts. The total number of co-cited pairs per citation is the
 same in the random-alpha and alpha 0.95 cells (24.4 against 24.2 in the 200-399 bin at theta 50).
 
-Median over nodes of the closed fraction, mean of three replicate medians (`data/closure_fractions_by_bin.csv`, `figures/closure_fractions.png`, `figures/graphlet4_boxplots_by_indegree.png` (boxplots of the four counts by in-degree bin, one panel per condition, replicates pooled; whiskers 5th to 95th percentile; `scripts/plot_boxplots.py`));
+Median over nodes of the closed fraction, mean of three replicate medians (`data/closure_fractions_by_bin.csv`, `figures/closure_fractions.png`, `figures/graphlet4_boxplots_by_indegree.png` (boxplots of the four counts by in-degree bin 0-10, 11-100, 101-1000, 1001-10000, 10001+, one panel per condition, replicates pooled; whiskers 5th to 95th percentile; `scripts/plot_boxplots.py`));
 range over bins, lowest to highest in-degree bin:
 
 | cell | closed share of co-cited pairs | closed share of coupled pairs |
@@ -86,3 +86,15 @@ Caveats: three replicates per cell and one seed set; the in-degree bins pool nod
 graphlets, so a difference in a bin can partly reflect a difference in how in-degree is distributed inside the bin.
 
 Figures: `figures/graphlet4_2x2_distributions.png`, `figures/graphlet4_2x2_by_indegree.png`, `figures/closure_fractions.png` (bands are the range of the three replicate medians).
+
+## Low in-degree bins (sampled)
+
+The counts above are for nodes with in-degree at least 100. For the boxplots, nodes with in-degree up to 100 were added by random sampling: 5,000 nodes per bin
+(0-10, 11-100) per replicate, seeds 1 to 12 (`scripts/graphlet_lowbins_sample.py`, jobs 13115242 to 13115266; samples and bin populations in
+`data/lowbins_sample/`). The bins from 101 up use every node. A sample of 5,000 per replicate (15,000 pooled) estimates quartiles and the 5th and 95th percentiles
+well. Counts of 0 occur only for transitive triangles (14% of the sample in the lowest bin of the baseline, 1% with theta off, none or almost none
+with alpha 0.95) and are drawn at 1. The 10001+ bin holds few nodes (254, 286, 71 and 14 summed over the three replicates in the four conditions), so its boxes are noisy.
+
+Medians per node in the lowest bin (in-degree 0-10): coupling is about 23,000 and 28,000 with random alpha (theta 50, 1e6) and about 900 and 3,800 with alpha 0.95
+(theta 1e6, 50), co-citation about 150 to 190 in all four; the baseline has median transitive 4, against 18 to 42 in the others. Coupling for
+these nodes counts shared references, not citations received, so it reflects what the node cites, not how often it is cited.
