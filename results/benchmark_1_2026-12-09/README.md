@@ -39,6 +39,24 @@ for the top 1% of hubs (maximum 5 x 10^8).
 The medians and 90th percentiles agree between replicates to within 1 to 4 percent; the 99th percentile and the maximum vary more.
 All summary statistics: `data/bench1_r*_hub_graphlet_summary.csv`. Figure: `figures/graphlet4_distributions.png`.
 
+## Conditioning on in-degree
+
+Because the counts track in-degree, the hubs were also grouped into doubling in-degree bins (`data/graphlet_by_indegree_bin.csv`,
+`figures/graphlet4_by_indegree.png`; hubs touching a mutual edge excluded, replicates pooled; 16,000 to 16,600 hubs fall in the
+lowest bin and about 420 in the highest, per replicate).
+
+| graphlet | slope of log count on log in-degree | median count per unit of in-degree, lowest to highest bin | spread of log10 count: overall / within bins |
+|---|---|---|---|
+| 021D co-citation | 0.96 | 25 to 23 (flat) | 0.34 / 0.12 |
+| 021U coupling | 1.34 | 320 to 2,700 (rising) | 0.55 / 0.25 |
+| 021C chain | 1.01 | 42 to 50 (flat) | 0.42 / 0.25 |
+| 030T transitive | 0.93 | 0.8 to 0.6 to 0.8 (flat) | 0.47 / 0.32 |
+
+- Co-citation is proportional to in-degree (about 23 to 25 per citation received, the mean out-degree of a citer less one): once in-degree is fixed, 10th to 90th percentile differ by only a factor of 1.4. It carries almost nothing beyond in-degree.
+- Chain is also proportional to in-degree (about 42 to 50 per citation).
+- Coupling grows faster than in-degree (slope 1.34): the node-as-shared-reference term grows with the square of the in-degree.
+- Transitive triangles are proportional to in-degree too, but keep the most spread within a bin (10th to 90th percentile differ by a factor of about 8): the most information beyond in-degree.
+
 ## Caveats
 
 - **Mutual edges.** The formulas assume a citation DAG. Each seed-derived network contains 110 mutual edges (55 pairs), all between seed
