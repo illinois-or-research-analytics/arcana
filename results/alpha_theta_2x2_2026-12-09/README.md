@@ -43,7 +43,7 @@ The replicate ranges of the bin medians are at most 2.2% (co-citation), 8.0% (co
 
 **What this says.**
 
-- **Transitive triangles are mostly an alpha effect.** Alpha 0.95 multiplies the per-citation count by 4 to 5 with theta 50 and by 2.3 to 3.3 with theta
+- **Transitive triangles are mostly an alpha effect** (a 030T is a closed co-cited pair and a closed coupled pair at once; see the closure section below). Alpha 0.95 multiplies the per-citation count by 4 to 5 with theta 50 and by 2.3 to 3.3 with theta
   1e6. Theta alone adds a factor 1.7 to 1.9 when alpha is random, and almost nothing (0.94 to 1.33) when alpha is already 0.95. The two effects overlap:
   together they give less than the product (interaction 0.5 to 0.77). The 4 to 6 times seen in Benchmark 2 against Benchmark 1 therefore comes mainly
   from alpha, with theta contributing only when alpha is random.
@@ -53,7 +53,36 @@ The replicate ranges of the bin medians are at most 2.2% (co-citation), 8.0% (co
   (1.56 with random alpha). From in-degree 800 up, all four cells lie within about 10% of each other (0.85 to 1.05).
 - **Co-citation is nearly constant** (within about 13% of baseline in all four cells): it carries little beyond in-degree under any of these settings.
 
+## Triadic closure as a subset of co-cited and of coupled pairs
+
+In the usual (non-induced) sense a co-cited pair of v is any node b cited together with v by some paper, and a coupled pair is any b that shares a
+reference with v; triadic closure is the subset of these pairs where v and b are also linked (either direction). Pairs are counted as (citer, other
+node) incidences, so they are weighted by co-citation strength. From the orbit counts, per node:
+
+- closed co-cited pairs = `trans_sink` (b cites v) + `trans_mid` (v cites b); all co-cited pairs = `cocitation_pairs`;
+- closed coupled pairs = `trans_mid` (b cites v) + `trans_source` (v cites b); all coupled pairs = `coupling_pairs`.
+
+`trans_mid` is in both: a transitive triangle (030T) is at once a closed co-cited pair and a closed coupled pair, so the 030T count cannot be attributed
+to co-citation or to coupling alone. The induced counts 021D and 021U are the unclosed parts. The total number of co-cited pairs per citation is the
+same in the random-alpha and alpha 0.95 cells (24.4 against 24.2 in the 200-399 bin at theta 50).
+
+Median over nodes of the closed fraction, mean of three replicate medians (`data/closure_fractions_by_bin.csv`, `figures/closure_fractions.png`);
+range over bins, lowest to highest in-degree bin:
+
+| cell | closed share of co-cited pairs | closed share of coupled pairs |
+|---|---|---|
+| B1 alpha random, theta 50 | 2.3% to 3.5% | 0.1% to 1.9% |
+| B3 alpha random, theta 1e6 | 3.9% to 6.3% | 0.2% to 2.2% |
+| B2 alpha 0.95, theta 1e6 | 9.2% to 15.4% | 1.2% to 4.5% |
+| B4 alpha 0.95, theta 50 | 10.6% to 14.2% | 4.5% to 16.6% |
+
+- Closure within co-citation rises with alpha (from 2 to 4% to 9 to 15%), and theta off adds a little when alpha is random (2.5% to 4%) but nothing when alpha is 0.95.
+- Closure within coupling needs alpha **and** theta on: alpha 0.95 with theta 50 reaches 4.5% to 17%, alpha 0.95 with theta 1e6 only 1.2% to 4.5%, and
+  random alpha stays below 2.2% whatever theta is. Closure of coupled pairs rises steeply with in-degree in all cells.
+- So alpha closes triangles on both sides, but the coupling side is closed far more when the citing is also cluster-aware (theta 50). That is an
+  observation; why the two settings reinforce each other on the coupling side has not been tested.
+
 Caveats: three replicates per cell and one seed set; the in-degree bins pool nodes whose in-degree is determined by the same settings that change the
 graphlets, so a difference in a bin can partly reflect a difference in how in-degree is distributed inside the bin.
 
-Figures: `figures/graphlet4_2x2_distributions.png`, `figures/graphlet4_2x2_by_indegree.png` (bands are the range of the three replicate medians).
+Figures: `figures/graphlet4_2x2_distributions.png`, `figures/graphlet4_2x2_by_indegree.png`, `figures/closure_fractions.png` (bands are the range of the three replicate medians).

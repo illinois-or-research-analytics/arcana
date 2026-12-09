@@ -22,8 +22,11 @@ The column names are `g_` + the standard MAN code (Mutual, Asymmetric, Null edge
 leave the centre; U = up, two edges enter the centre; C = chain; T = transitive) + a short name. The node counted can be any of the nodes in the pattern.
 
 Each node therefore has a feature vector of length 4 (`data/bench1_r*_graphlets4.csv`). A count is the number of
-triples containing the node in which the other two nodes are **not** linked to each other (induced); a co-citation pair that is
-also linked is a 030T, not a 021D. A node can appear in a graphlet in different positions (orbits); the 10 orbit counts and
+triples containing the node in which the other two nodes are **not** linked to each other (induced). This is the graphlet convention; it is not
+the usual definition of co-citation, in which a co-cited pair is any pair cited together and triadic closure is the subset of those pairs that are
+also linked. A closed co-cited pair is a 030T, and so is a closed bibliographically coupled pair: a 030T (a -> b, b -> c, a -> c) is the pair (b, c)
+co-cited by a with b citing c, and also the pair (a, b) coupled through c with a citing b. The non-induced pair counts (`cocitation_pairs`,
+`coupling_pairs`) in the full file give the usual totals; see `../alpha_theta_2x2_2026-12-09/README.md` for closure fractions. A node can appear in a graphlet in different positions (orbits); the 10 orbit counts and
 the usual non-induced co-citation and coupling pair counts and distinct-partner counts are in
 `data/bench1_r*_graphlets_full.csv.gz`. The 021D and 021U totals mix positions: for a typical node 97% of the 021D count is the node
 being co-cited (leaf), while about a third of the 021U count is the node being the shared reference (centre) and the rest is the node
