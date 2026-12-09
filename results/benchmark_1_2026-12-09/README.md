@@ -1,4 +1,4 @@
-# Benchmark 1: directed 3-node graphlets of hub nodes (2026-12-09)
+# Benchmark 1: directed 3-node graphlets of nodes with in-degree at least 100 (2026-12-09)
 
 **Benchmark 1** is three replicates of the baseline model: `alpha=-1` (random per agent), random generator selection
 (`non_random_generator_probability=0`), growth rate 0.1, 40 cycles, the `mf_seed_v4` seed network
@@ -18,16 +18,16 @@ so four connected 3-node graphlets occur:
 | 021C | a -> b -> c | citation chain |
 | 030T | a -> b, b -> c, a -> c | transitive triangle |
 
-Each node therefore has a feature vector of length 4 (`data/bench1_r*_hub_graphlets4.csv`). A count is the number of
+Each node therefore has a feature vector of length 4 (`data/bench1_r*_graphlets4.csv`). A count is the number of
 triples containing the node in which the other two nodes are **not** linked to each other (induced); a co-citation pair that is
 also linked is a 030T, not a 021D. A node can appear in a graphlet in different positions (orbits); the 10 orbit counts and
 the usual non-induced co-citation and coupling pair counts and distinct-partner counts are in
-`data/bench1_r*_hub_graphlets_full.csv.gz`. The 021D and 021U totals mix positions: for a typical hub 97% of the 021D count is the node
+`data/bench1_r*_graphlets_full.csv.gz`. The 021D and 021U totals mix positions: for a typical node 97% of the 021D count is the node
 being co-cited (leaf), while about a third of the 021U count is the node being the shared reference (centre) and the rest is the node
 as one of two coupled citers; the centre position grows as the square of the in-degree and makes up essentially all of the 021U count
-for the top 1% of hubs (maximum 5 x 10^8).
+for the top 1% of nodes (maximum 5 x 10^8).
 
-## Result (quantiles over hub nodes, replicates r0 / r1 / r2)
+## Result (quantiles over nodes, replicates r0 / r1 / r2)
 
 | graphlet | median | 90th percentile | 99th percentile | max |
 |---|---|---|---|---|
@@ -37,13 +37,13 @@ for the top 1% of hubs (maximum 5 x 10^8).
 | 030T transitive | 145 / 148 / 148 | 533 / 537 / 542 | 4,532 / 4,565 / 4,336 | 228,208 / 229,462 / 227,652 |
 
 The medians and 90th percentiles agree between replicates to within 1 to 4 percent; the 99th percentile and the maximum vary more.
-All summary statistics: `data/bench1_r*_hub_graphlet_summary.csv`. Figure: `figures/graphlet4_distributions.png`.
+All summary statistics: `data/bench1_r*_graphlet_summary.csv`. Figure: `figures/graphlet4_distributions.png`.
 
 ## Conditioning on in-degree
 
-Because the counts track in-degree, the hubs were also grouped into doubling in-degree bins (`data/graphlet_by_indegree_bin.csv`,
-`figures/graphlet4_by_indegree.png`; replicates pooled; about 17,000 hubs fall in the lowest bin and about 450 in the
-highest, per replicate. No hub touches a mutual edge in these networks).
+Because the counts track in-degree, the nodes were also grouped into doubling in-degree bins (`data/graphlet_by_indegree_bin.csv`,
+`figures/graphlet4_by_indegree.png`; replicates pooled; about 17,000 nodes fall in the lowest bin and about 450 in the
+highest, per replicate. No node touches a mutual edge in these networks).
 
 | graphlet | slope of log count on log in-degree | median count per unit of in-degree, lowest to highest bin | spread of log10 count: overall / within bins |
 |---|---|---|---|
@@ -66,13 +66,13 @@ highest, per replicate. No hub touches a mutual edge in these networks).
 **Replicate noise floor.** `data/graphlet_by_indegree_bin_replicates.csv` gives the median count per unit of in-degree in each bin for each
 replicate. The relative range between replicates (max minus min over the mean) is a median of 0.2% (max 0.5%) for co-citation, 3.1% (7.4%)
 for chain, 3.8% (5.2%) for coupling and 4.1% (12.3%) for transitive triangles; the largest transitive value is in the 3200+ bin, which holds
-only about 450 hubs per replicate. Differences between conditions smaller than these are not distinguishable from replicate noise.
+only about 450 nodes per replicate. Differences between conditions smaller than these are not distinguishable from replicate noise.
 
 ## Caveats
 
 - **Mutual edges.** The formulas assume a citation DAG. The v3 seed contained 110 mutual edges (55 same-year pairs); `mf_seed_v4` removes one
-  edge of each pair, and the networks grown from v4 contain none, so no hub is flagged (`touches_mutual_edge` is false for all) and the counts
-  are exact. An earlier run on v3 networks had about 1,000 hubs per replicate adjacent to a mutual pair; those results were replaced by this run.
+  edge of each pair, and the networks grown from v4 contain none, so no node is flagged (`touches_mutual_edge` is false for all) and the counts
+  are exact. An earlier run on v3 networks had about 1,000 nodes per replicate adjacent to a mutual pair; those results were replaced by this run.
 - **Missing id.** Node id 15722 does not exist: it is absent from the seed nodelist (26,686 seed rows, largest id 26,686) and from
   every edge. It is not an isolated node (the seed has none: every seed node has at least one edge). It is most likely the one isolated node that was dropped when the seed was cleaned, with the remaining ids not renumbered. Node ids are therefore
   0 to 1,208,027 with one gap, and the counting code sizes its arrays to the largest id, leaving an empty slot for the gap.
@@ -82,5 +82,5 @@ only about 450 hubs per replicate. Differences between conditions smaller than t
 
 ## Contents
 
-`scripts/graphlet3_hubs.py` (counting), `scripts/test_graphlet3.py` (brute-force check), `scripts/summarize_hubs.py` (quantile table and in-degree-conditioned summary), `scripts/plot_graphlet4_distributions.py` and
+`scripts/graphlet3_nodes.py` (counting), `scripts/test_graphlet3.py` (brute-force check), `scripts/summarize_nodes.py` (quantile table and in-degree-conditioned summary), `scripts/plot_graphlet4_distributions.py` and
 `scripts/plot_graphlet4_by_indegree.py` and `scripts/plot_graphlet4_loglog.py` (figures). Networks (434 MB each) are kept on the cluster in `/projects/illinois/eng/cs/chackoge/illinoiscomputes/arcana/benchmark_1_v4/r{0,1,2}/output/` (jobs 13108820 to 13108822); the graphlet run was job 13110699, files `bench1v4_*` in `.../arcana/graphlet3/`.

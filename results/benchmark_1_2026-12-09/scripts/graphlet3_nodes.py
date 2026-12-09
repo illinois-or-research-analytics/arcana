@@ -7,7 +7,7 @@ Edge s -> t means s cites t. In a citation network (no mutual edges, no cycles) 
   030T  transitive     a->b, b->c, a->c     orbits: source, middle, sink
 Counts are INDUCED (the other two nodes are not adjacent), as in the standard graphlet degree. The non-induced
 co-citation and coupling pair counts, and the numbers of distinct partners, are reported too.
-Usage: graphlet3_hubs.py edgelist.csv nodelist.csv out_prefix [min_in_degree=100]
+Usage: graphlet3_nodes.py edgelist.csv nodelist.csv out_prefix [min_in_degree=100]
 """
 import sys, numpy as np, pandas as pd, scipy.sparse as sp
 
@@ -67,16 +67,16 @@ if __name__ == "__main__":
     print("node ids absent from the nodelist (not nodes; they get an empty slot in the arrays):", missing[:10], flush=True)
     A = load_adjacency(edgelist, n); ck = checks(A); print("checks", ck, flush=True)
     inn = np.diff(A.T.tocsr().indptr); assert (inn == nl.set_index("node_id").in_degree.reindex(range(n)).fillna(0).astype(int).values).all(), "in-degree differs from nodelist"
-    hubs = np.where(inn >= thr)[0]; print("hubs", len(hubs), "of", n, flush=True)
-    df = graphlet_counts(A, hubs)
-    # the formulas assume no mutual edges (a citation DAG); flag hubs that are, or are adjacent to, an end of a mutual edge
+    nodes = np.where(inn >= thr)[0]; print("nodes", len(nodes), "of", n, flush=True)
+    df = graphlet_counts(A, nodes)
+    # the formulas assume no mutual edges (a citation DAG); flag nodes that are, or are adjacent to, an end of a mutual edge
     M = A.multiply(A.T).tocoo(); ends = np.unique(np.concatenate([M.row, M.col]))
     touched = np.unique(np.concatenate([ends, (A + A.T).tocsr()[ends].indices])) if len(ends) else ends
     df["touches_mutual_edge"] = df.node_id.isin(touched)
-    df.to_csv(prefix + "_hub_graphlets_full.csv", index=False)
+    df.to_csv(prefix + "_graphlets_full.csv", index=False)
     FOUR = ["g_021D_cocitation", "g_021U_coupling", "g_021C_chain", "g_030T_transitive"]
-    df[["node_id", "in_degree", "out_degree"] + FOUR + ["touches_mutual_edge"]].to_csv(prefix + "_hub_graphlets4.csv", index=False)   # feature vector of length 4
+    df[["node_id", "in_degree", "out_degree"] + FOUR + ["touches_mutual_edge"]].to_csv(prefix + "_graphlets4.csv", index=False)   # feature vector of length 4
     q = [0, .25, .5, .75, .9, .99, 1]
     cols = ORBITS + ["g_021D_cocitation", "g_021U_coupling", "g_021C_chain", "g_030T_transitive", "cocitation_pairs", "coupling_pairs", "cocited_partners", "coupled_partners"]
     s = df[cols].quantile(q).T; s.columns = ["min", "q25", "median", "q75", "q90", "q99", "max"]; s["mean"] = df[cols].mean()
-    s.round(1).to_csv(prefix + "_hub_graphlet_summary.csv"); print(s.round(0).to_string())
+    s.round(1).to_csv(prefix + "_graphlet_summary.csv"); print(s.round(0).to_string())

@@ -1,4 +1,4 @@
-graphlet,in_degree_bin,hubs_all_replicates,p10,median,p90,median_per_in_degree,sd_log10
+graphlet,in_degree_bin,nodes_all_replicates,p10,median,p90,median_per_in_degree,sd_log10
 g_021D_cocitation,100-199,51226,2578.0,3368.0,4690.0,25.2,0.1
 g_021D_cocitation,200-399,20577,5098.0,6538.0,8976.0,24.6,0.1
 g_021D_cocitation,400-799,8147,10096.0,12769.0,17251.8,24.2,0.1

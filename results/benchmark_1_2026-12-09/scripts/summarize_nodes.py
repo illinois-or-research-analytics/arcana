@@ -1,10 +1,10 @@
-"""Quantile table and in-degree-conditioned summary for the hub graphlet counts. Run from the results folder.
+"""Quantile table and in-degree-conditioned summary for the node graphlet counts. Run from the results folder.
 Writes data/graphlet_by_indegree_bin.csv and prints the numbers used in the README."""
 import numpy as np, pandas as pd
 G = ["g_021D_cocitation", "g_021U_coupling", "g_021C_chain", "g_030T_transitive"]
 reps = ("r0", "r1", "r2")
-full = {r: pd.read_csv(f"data/bench1_{r}_hub_graphlets_full.csv.gz") for r in reps}
-print("hubs:", {r: len(d) for r, d in full.items()}, "touching mutual:", {r: int(d.touches_mutual_edge.sum()) for r, d in full.items()})
+full = {r: pd.read_csv(f"data/bench1_{r}_graphlets_full.csv.gz") for r in reps}
+print("nodes:", {r: len(d) for r, d in full.items()}, "touching mutual:", {r: int(d.touches_mutual_edge.sum()) for r, d in full.items()})
 for g in G:
     print(g)
     for q in (.5, .9, .99, 1.0):
@@ -18,10 +18,10 @@ for g in G:
     within = lg.groupby(d.bin, observed=True).std().mean()
     print(f"{g}: slope {sl:.2f}, sd overall {lg.std():.2f}, within bins {within:.2f}")
     for b, x in d.groupby("bin", observed=True):
-        rows.append(dict(graphlet=g, in_degree_bin=b, hubs_all_replicates=len(x), p10=x[g].quantile(.1), median=x[g].median(), p90=x[g].quantile(.9),
+        rows.append(dict(graphlet=g, in_degree_bin=b, nodes_all_replicates=len(x), p10=x[g].quantile(.1), median=x[g].median(), p90=x[g].quantile(.9),
                          median_per_in_degree=round((x[g] / x.in_degree).median(), 2), sd_log10=round(np.log10(x[g].clip(lower=1)).std(), 2)))
 pd.DataFrame(rows).round(1).to_csv("data/graphlet_by_indegree_bin.csv", index=False)
-print(pd.DataFrame(rows).groupby("in_degree_bin", observed=True).hubs_all_replicates.first())
+print(pd.DataFrame(rows).groupby("in_degree_bin", observed=True).nodes_all_replicates.first())
 for g in G:
     x = d[d.bin == "100-199"]; y = d[d.bin == "3200+"]
     r = lambda z: (z[g] / z.in_degree).median()

@@ -1,6 +1,6 @@
-"""Check graphlet3_hubs.py against a brute-force enumeration of all 3-node subsets on small random DAGs."""
+"""Check graphlet3_nodes.py against a brute-force enumeration of all 3-node subsets on small random DAGs."""
 import itertools, numpy as np, scipy.sparse as sp, pandas as pd
-from graphlet3_hubs import graphlet_counts, ORBITS
+from graphlet3_nodes import graphlet_counts, ORBITS
 def brute(E, n):
     cnt = {v: dict.fromkeys(ORBITS, 0) for v in range(n)}
     for tri in itertools.combinations(range(n), 3):
