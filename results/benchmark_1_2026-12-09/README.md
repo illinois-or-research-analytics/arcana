@@ -11,12 +11,15 @@ For every node with in-degree at least 100 (28,752, 28,724 and 28,921 nodes in t
 **induced** directed 3-node graphlets it takes part in. An edge s -> t means s cites t. A citation graph has no cycles,
 so four connected 3-node graphlets occur:
 
-| graphlet | pattern | meaning |
-|---|---|---|
-| 021D | c -> a, c -> b | co-citation: a and b are co-cited by c |
-| 021U | a -> x, b -> x | bibliographic coupling: a and b share the reference x |
-| 021C | a -> b -> c | citation chain |
-| 030T | a -> b, b -> c, a -> c | transitive triangle |
+| column | code | pattern | meaning |
+|---|---|---|---|
+| `g_021D_cocitation` | 021D | c -> a, c -> b | co-citation: a and b are co-cited by c |
+| `g_021U_coupling` | 021U | a -> x, b -> x | bibliographic coupling: a and b share the reference x |
+| `g_021C_chain` | 021C | a -> b -> c | citation chain |
+| `g_030T_transitive` | 030T | a -> b, b -> c, a -> c | transitive triangle (a cites both b and c, and b cites c) |
+
+The column names are `g_` + the standard MAN code (Mutual, Asymmetric, Null edge counts, plus a letter for the orientation: D = down, two edges
+leave the centre; U = up, two edges enter the centre; C = chain; T = transitive) + a short name. The node counted can be any of the nodes in the pattern.
 
 Each node therefore has a feature vector of length 4 (`data/bench1_r*_graphlets4.csv`). A count is the number of
 triples containing the node in which the other two nodes are **not** linked to each other (induced); a co-citation pair that is
