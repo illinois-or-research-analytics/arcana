@@ -14,6 +14,7 @@ for ax, (c, title) in zip(axs.ravel(), cols):
         x = np.sort(pd.read_csv(f"data/bench1_{r}_hub_graphlets4.csv")[c].clip(lower=1).values)
         ax.step(np.append(x, 1e9), np.append(np.arange(1, len(x) + 1) / len(x), 1.0), where="post", color=BLUE, lw=1.4, alpha=.8)
     ax.set_xscale("log"); ax.set_xlim(1, 1e9); ax.set_ylim(0, 1.0)
+    for xv in (1e3, 1e5): ax.axvline(xv, color=INK, lw=1.0, ls=(0, (4, 3)), zorder=1)   # fixed reference lines
     ax.set_title(title, loc="left", fontsize=9.5, color=INK); ax.grid(color=GRID, lw=.8); ax.set_axisbelow(True)
     for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
     ax.spines["bottom"].set_color(GRID); ax.tick_params(colors=MUT, length=0, labelsize=9)
