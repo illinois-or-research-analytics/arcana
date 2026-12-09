@@ -1,0 +1,21 @@
+graphlet,effect,100-199,200-399,400-799,800-1599,1600-3199,3200+
+g_021D_cocitation,"theta effect, alpha random (B3/B1)",1.03,1.02,1.02,1.01,1.01,1.0
+g_021D_cocitation,"theta effect, alpha 0.95 (B2/B4)",1.16,1.22,1.23,1.26,1.28,1.28
+g_021D_cocitation,"alpha effect, theta 50 (B4/B1)",0.9,0.91,0.91,0.89,0.88,0.88
+g_021D_cocitation,"alpha effect, theta 1e6 (B2/B3)",1.0,1.08,1.11,1.11,1.12,1.12
+g_021D_cocitation,interaction ((B2/B3)/(B4/B1)),1.12,1.2,1.21,1.25,1.27,1.28
+g_021U_coupling,"theta effect, alpha random (B3/B1)",1.56,1.27,1.09,1.05,1.03,1.05
+g_021U_coupling,"theta effect, alpha 0.95 (B2/B4)",2.4,1.55,1.14,1.04,1.05,0.9
+g_021U_coupling,"alpha effect, theta 50 (B4/B1)",0.31,0.58,0.8,0.91,0.96,0.99
+g_021U_coupling,"alpha effect, theta 1e6 (B2/B3)",0.47,0.7,0.84,0.91,0.98,0.85
+g_021U_coupling,interaction ((B2/B3)/(B4/B1)),1.54,1.22,1.05,0.99,1.03,0.86
+g_021C_chain,"theta effect, alpha random (B3/B1)",1.29,1.25,1.24,1.17,1.11,1.16
+g_021C_chain,"theta effect, alpha 0.95 (B2/B4)",1.95,2.32,2.14,2.19,2.18,2.36
+g_021C_chain,"alpha effect, theta 50 (B4/B1)",0.9,0.84,0.87,0.79,0.78,0.63
+g_021C_chain,"alpha effect, theta 1e6 (B2/B3)",1.36,1.55,1.49,1.47,1.54,1.29
+g_021C_chain,interaction ((B2/B3)/(B4/B1)),1.51,1.85,1.72,1.87,1.96,2.04
+g_030T_transitive,"theta effect, alpha random (B3/B1)",1.73,1.7,1.77,1.8,1.87,1.83
+g_030T_transitive,"theta effect, alpha 0.95 (B2/B4)",1.33,1.26,1.1,0.97,0.94,1.07
+g_030T_transitive,"alpha effect, theta 50 (B4/B1)",4.34,4.22,4.44,4.96,5.17,3.99
+g_030T_transitive,"alpha effect, theta 1e6 (B2/B3)",3.33,3.13,2.75,2.69,2.6,2.34
+g_030T_transitive,interaction ((B2/B3)/(B4/B1)),0.77,0.74,0.62,0.54,0.5,0.59
