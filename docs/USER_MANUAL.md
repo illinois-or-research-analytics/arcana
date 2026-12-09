@@ -124,18 +124,22 @@ candidates, and a new paper inherits its generator's cluster.
 | `recency_threshold` | required | Width in years of the recency window: only papers published within this many years of the current year are candidates. |
 | `generator_eligibility` | `and` | `and`: a paper must pass both criteria. `or`: either is enough. (INSTAR option.) |
 | `generator_pool` | `all` | `all`: any paper can be a generator. `agents_eligible`: the eligible set is restricted to agents. `agents`: eligible set restricted to agents, and the random draw also uses agents only. (INSTAR option.) |
+| `generator_pool_latch` | `false` | With an agents-restricted pool: once the agents-only pool has been used in a year, keep using it for the rest of the run, even if the agent share of the eligible set later falls below `generator_pool_min_agent_share`. `false` re-checks the share every year. (ARCANA option.) |
 | `generator_pool_min_agent_share` | 0.1 | With an agents-restricted pool, the unfiltered eligible set is used until agents are at least this share of it (always so in the first simulated year, when there are no agents). (INSTAR option.) |
 
 If the eligible set is empty in a year, the random draw is used instead. Seeds are ranked by their own fitness (1 unless
 the nodelist says otherwise) when the eligible set is built, as in citation scoring.
 
 **Delaying the agents-only pool.** There is no option for a start year. With `generator_pool=agents_eligible` or `agents`,
-`generator_pool_min_agent_share` acts as the delay: the check is made every simulated year, and the agents-only pool is
-used in a year only if agents are at least that share of that year's eligible set (the unfiltered set is used otherwise).
-A higher share switches the pool on later. The switch year is not set directly: it follows from how fast agents build up in
-the recency window, so read it from the log, which has one line per year saying "using agents only" or "below the minimum
-share, using the unfiltered set". Because the check is repeated, a run can switch back to the unfiltered set if the share
-later falls below the threshold.
+`generator_pool_min_agent_share` acts as the delay: the agents-only pool is used in a year only if agents are at least that
+share of that year's eligible set (the unfiltered set is used otherwise). A higher share switches the pool on later. The switch
+year is not set directly: it follows from how fast agents build up in the recency window, so read it from the log, which has one
+line per year saying "using agents only" or "below the minimum share, using the unfiltered set". By default the share is
+re-checked every year, so a run could switch back if the share fell. With `generator_pool_latch=true` the pool stays agents-only
+once it has been used, and the log marks later years "(latched: share below the minimum)". In a test run (equal weights,
+`theta` 50, non-random generators 0.5, share 0.3) the share rose every year, so the latch changed nothing there; the held
+case was checked by forcing a dip in a test build. The latch state is not saved in checkpoints: a run restarted from one
+re-evaluates the share first.
 
 **`recency_threshold` and age sampling.** The recency window applies only to the choice of generator. It is the same with
 `unbinned_age_sampling` on or off, which changes only how the generator's neighbourhood is sampled for citations; the ages
