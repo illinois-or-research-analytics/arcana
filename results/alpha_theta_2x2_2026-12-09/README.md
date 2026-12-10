@@ -121,3 +121,21 @@ Cited papers are not typical papers: the mean in-degree of the end point of a ra
 622 with alpha 0.95 and 295 with alpha 0.95 and theta off, against a mean in-degree of 18.8. The corresponding mean out-degree of the start point of an edge is 25.2 in all four,
 which gives the 24.2 co-cited pairs per citation. A node with about 19 references therefore gets thousands of coupled pairs and about 24 co-cited pairs per citation received. The ranking of
 the conditions by the size-biased in-degree (theta off, random alpha > baseline > alpha 0.95 theta 50 > alpha 0.95 theta off) is the ranking of the coupling medians at low in-degree.
+
+## Observed against a null model (degree-preserving, same-cited-year shuffle)
+
+`scripts/observed_vs_null.py` -> `data/observed_vs_null.csv` (median of the 3 replicates) and `data/observed_vs_null_replicates.csv`. One null network per observed network
+(12 jobs, seeds 201 to 212, `tools/permute_citations`; null graphlet counts in `data/null/`). The permutation keeps every node's in- and out-degree and every citing paper's profile of cited
+years, so the counts of the same node can be compared. Ratio = sum of the observed counts over the nodes of the stratum / sum of the null counts. Invariants checked in all 12 networks;
+in 3 networks one edge could not be repaired and was dropped (the 1 or 2 nodes involved are excluded). Closed shares of the low bins are not available (the low-bin samples hold only the four counts).
+
+- **Co-citation, coupling and chain are what the degrees predict**: ratios 0.75 to 1.15 in every cell, bin and node type (co-citation 0.8 to 1.0, a little below 1 in all conditions). So the dependence of these counts on
+  in-degree, and the coupling gap between seed and agent nodes, come from the degree sequences. They are not evidence of structure beyond them.
+- **Transitive (030T) is far above the null, and this is where the conditions differ.** Median ratio at in-degree 101-1000, agent nodes: B1 (alpha random, theta 50) 8.2, B3 (random, theta off) 7.9,
+  B4 (alpha 0.95, theta 50) 98, B2 (alpha 0.95, theta off) 44. At in-degree up to 10: 9, 21, 107, 597. Seed nodes: 3.5 to 12 in all conditions (about 6 to 9 at 101-1000), so the excess for agents under alpha 0.95 is created by the agents.
+  The excess falls with in-degree in every cell (B1 agents 8.2 -> 3.9 -> 1.8) because the null count grows with degree.
+- **Closed share of the co-cited pairs at in-degree 101-1000** (observed against null): agent nodes B1 0.029 / 0.003, B3 0.043 / 0.005, B4 0.126 / 0.001, B2 0.129 / 0.002; seed nodes 0.10 to 0.18 / 0.015 to 0.019.
+  Closed share of coupled pairs, same bin: agents B1 0.002 / 0.000, B3 0.002 / 0.000, B4 0.025 / 0.000, B2 0.011 / 0.001.
+- **The null is not the same across conditions**, which is why the ratio is a better comparison than the raw share: B4's null closed share of coupled pairs is 0.000 and its observed 0.025.
+
+Method note: the repair step of the tool (an invalid edge after the shuffle, 0.46% of the edges, is swapped with a random same-year edge) differs from the original R script, which removed whole citing papers with a duplicate reference.
