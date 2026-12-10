@@ -23,7 +23,7 @@ Slurm jobs: B3 simulations 13113658, 13113660, 13113662, B4 simulations 13113664
 | B3 alpha random, theta 1e6 | 21,751 to 22,355 | 41,612 to 52,200 |
 | B4 alpha 0.95, theta 50 | 33,373 to 33,736 | 23,985 to 24,303 |
 
-Alpha 0.95 lowers the largest in-degree (to 24,000 with theta 50, 30,500 with theta 1e6); switching theta off with random alpha raises it. Alpha 0.95
+Alpha 0.95 lowers the largest in-degree (to 24,000 with theta 50, 30,500 with theta 1e6); setting theta to 1e6 with random alpha raises it. Alpha 0.95
 with theta 50 gives the most nodes above 100 citations and the lightest top tail.
 
 ## Counts per unit of in-degree, within in-degree bins
@@ -76,7 +76,7 @@ range over bins, lowest to highest in-degree bin:
 | B2 alpha 0.95, theta 1e6 | 9.2% to 15.4% | 1.2% to 4.5% |
 | B4 alpha 0.95, theta 50 | 10.6% to 14.2% | 4.5% to 16.6% |
 
-- Closure within co-citation rises with alpha (from 2 to 4% to 9 to 15%), and theta off adds a little when alpha is random (2.5% to 4%) but nothing when alpha is 0.95.
+- Closure within co-citation rises with alpha (from 2 to 4% to 9 to 15%), and theta = 1e6 adds a little when alpha is random (2.5% to 4%) but nothing when alpha is 0.95.
 - Closure within coupling needs alpha **and** theta on: alpha 0.95 with theta 50 reaches 4.5% to 17%, alpha 0.95 with theta 1e6 only 1.2% to 4.5%, and
   random alpha stays below 2.2% whatever theta is. Closure of coupled pairs rises steeply with in-degree in all cells.
 - So alpha closes triangles on both sides, but the coupling side is closed far more when the citing is also cluster-aware (theta 50). That is an
@@ -92,7 +92,7 @@ Figures: `figures/graphlet4_2x2_distributions.png`, `figures/graphlet4_2x2_by_in
 The counts above are for nodes with in-degree at least 100. For the boxplots, nodes with in-degree up to 100 were added by random sampling: 5,000 nodes per bin
 (0-10, 11-100) per replicate, seeds 1 to 12 (`scripts/graphlet_lowbins_sample.py`, jobs 13115242 to 13115266; samples and bin populations in
 `data/lowbins_sample/`). The bins from 101 up use every node. A sample of 5,000 per replicate (15,000 pooled) estimates quartiles and the 5th and 95th percentiles
-well. Counts of 0 occur only for transitive triangles (14% of the sample in the lowest bin of the baseline, 1% with theta off, none or almost none
+well. Counts of 0 occur only for transitive triangles (14% of the sample in the lowest bin of the baseline, 1% with theta 1e6, none or almost none
 with alpha 0.95) and are drawn at 1. The 10001+ bin holds few nodes (254, 286, 71 and 14 summed over the three replicates in the four conditions), so its boxes are noisy.
 
 Medians per node in the lowest bin (in-degree 0-10): coupling is about 23,000 and 28,000 with random alpha (theta 50, 1e6) and about 900 and 3,800 with alpha 0.95
@@ -117,10 +117,10 @@ number 3,300 to 5,200 per replicate, so those are mostly complete). The 10001+ b
 
 For a node v, `coupling_pairs` is the sum, over the papers v cites, of the number of other papers citing the same paper, while `cocitation_pairs` is the sum, over the papers citing v,
 of the number of other papers each of them cites. The first depends on the in-degrees of the cited papers, the second on the out-degrees of the citing papers.
-Cited papers are not typical papers: the mean in-degree of the end point of a random edge (sum of in-degree squared over sum of in-degree) is 1,756 in the baseline, 2,277 with theta off,
-622 with alpha 0.95 and 295 with alpha 0.95 and theta off, against a mean in-degree of 18.8. The corresponding mean out-degree of the start point of an edge is 25.2 in all four,
+Cited papers are not typical papers: the mean in-degree of the end point of a random edge (sum of in-degree squared over sum of in-degree) is 1,756 in the baseline, 2,277 with theta 1e6,
+622 with alpha 0.95 and 295 with alpha 0.95 and theta 1e6, against a mean in-degree of 18.8. The corresponding mean out-degree of the start point of an edge is 25.2 in all four,
 which gives the 24.2 co-cited pairs per citation. A node with about 19 references therefore gets thousands of coupled pairs and about 24 co-cited pairs per citation received. The ranking of
-the conditions by the size-biased in-degree (theta off, random alpha > baseline > alpha 0.95 theta 50 > alpha 0.95 theta off) is the ranking of the coupling medians at low in-degree.
+the conditions by the size-biased in-degree (theta 1e6, random alpha > baseline > alpha 0.95 theta 50 > alpha 0.95 theta 1e6) is the ranking of the coupling medians at low in-degree.
 
 ## Observed against a null model (degree-preserving, same-cited-year shuffle)
 
@@ -131,8 +131,8 @@ in 3 networks one edge could not be repaired and was dropped (the 1 or 2 nodes i
 
 - **Co-citation, coupling and chain are what the degrees predict**: ratios 0.75 to 1.15 in every cell, bin and node type (co-citation 0.8 to 1.0, a little below 1 in all conditions). So the dependence of these counts on
   in-degree, and the coupling gap between seed and agent nodes, come from the degree sequences. They are not evidence of structure beyond them.
-- **Transitive (030T) is far above the null, and this is where the conditions differ.** Median ratio at in-degree 101-1000, agent nodes: B1 (alpha random, theta 50) 8.2, B3 (random, theta off) 7.9,
-  B4 (alpha 0.95, theta 50) 98, B2 (alpha 0.95, theta off) 44. At in-degree up to 10: 9, 21, 107, 597. Seed nodes: 3.5 to 12 in all conditions (about 6 to 9 at 101-1000), so the excess for agents under alpha 0.95 is created by the agents.
+- **Transitive (030T) is far above the null, and this is where the conditions differ.** Median ratio at in-degree 101-1000, agent nodes: B1 (alpha random, theta 50) 8.2, B3 (random, theta 1e6) 7.9,
+  B4 (alpha 0.95, theta 50) 98, B2 (alpha 0.95, theta 1e6) 44. At in-degree up to 10: 9, 21, 107, 597. Seed nodes: 3.5 to 12 in all conditions (about 6 to 9 at 101-1000), so the excess for agents under alpha 0.95 is created by the agents.
   The excess falls with in-degree in every cell (B1 agents 8.2 -> 3.9 -> 1.8) because the null count grows with degree.
 - **Closed share of the co-cited pairs at in-degree 101-1000** (observed against null): agent nodes B1 0.029 / 0.003, B3 0.043 / 0.005, B4 0.126 / 0.001, B2 0.129 / 0.002; seed nodes 0.10 to 0.18 / 0.015 to 0.019.
   Closed share of coupled pairs, same bin: agents B1 0.002 / 0.000, B3 0.002 / 0.000, B4 0.025 / 0.000, B2 0.011 / 0.001.
