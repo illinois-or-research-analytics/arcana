@@ -139,3 +139,6 @@ in 3 networks one edge could not be repaired and was dropped (the 1 or 2 nodes i
 - **The null is not the same across conditions**, which is why the ratio is a better comparison than the raw share: B4's null closed share of coupled pairs is 0.000 and its observed 0.025.
 
 Method note: the repair step of the tool (an invalid edge after the shuffle, 0.46% of the edges, is swapped with a random same-year edge) differs from the original R script, which removed whole citing papers with a duplicate reference.
+
+Figure `figures/observed_vs_null.png` (`scripts/plot_observed_vs_null.py`): observed over null per in-degree bin, dot = median of the 3 replicates, bar = replicate range (mostly smaller than the dot),
+dots joined from the lowest to the highest bin; rows are seed and agent nodes, columns the four graphlets, colours the four conditions, dashed line = null.
