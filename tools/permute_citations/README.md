@@ -8,7 +8,7 @@ targets is unchanged) and out-degree (each edge keeps its source), and every cit
 
 **Difference from the R script.** The R script drops every citing paper that ends up with a duplicate reference. Here an invalid edge (self-citation, duplicate reference of
 the same source, or a mutual pair a->b, b->a) is repaired by exchanging its target with the target of another random edge of the same year group when that makes both edges valid
-(up to `max_tries` attempts); edges that cannot be repaired are dropped and reported (none in the benchmark test). So almost all references are kept.
+(`max_tries` random partners, then every edge of the group, then a second pass); edges that still cannot be repaired are dropped and reported (none in the benchmark test). So almost all references are kept.
 
 **Usage.**
 

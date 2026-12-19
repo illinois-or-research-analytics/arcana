@@ -6,7 +6,8 @@
 //   * every citing paper keeps its profile of cited years, so no paper cites a paper that is newer than before and the network stays time-ordered.
 // The R script then drops every citing paper that ended up with a duplicate reference (< 0.2% in its data). Here an invalid edge (self-citation,
 // duplicate reference of the same source, or a mutual pair a->b, b->a) is repaired by exchanging its target with the target of another random edge of the same
-// year group, when that makes both edges valid (up to max_tries attempts); edges that cannot be repaired are dropped and reported.
+// year group, when that makes both edges valid (max_tries random partners, then every edge of the group, then a second pass); edges that still
+// cannot be repaired are dropped and reported.
 //
 // Usage: permute_citations edgelist.csv nodelist.csv out_edgelist.csv seed [max_tries=200]
 //   edgelist.csv : header with columns `source` and `target`; nodelist.csv: header with columns `node_id` and `year` (other columns are ignored).
@@ -72,15 +73,27 @@ int main(int argc, char **argv) {
     }
     vector<uint32_t> badlist; for (size_t p = 0; p < E; p++) if (!valid(p)) badlist.push_back((uint32_t)p);
     size_t invalid = badlist.size(), repaired = 0; vector<char> drop(E, 0); size_t dropped = 0;
-    for (uint32_t i : badlist) {
-        if (valid(i)) { repaired++; continue; }       // an earlier repair fixed it
-        bool ok = false; const auto &S = *gptr[gid[i]];
-        for (int tr = 0; tr < max_tries && !ok; tr++) {
-            uint32_t j = S[rng() % S.size()]; if (j == i || tg[j] == tg[i]) continue;
+    // Repair one invalid edge: up to max_tries random partners first, then every edge of the year group (from a random start).
+    auto repair = [&](uint32_t i) -> bool {
+        const auto &S = *gptr[gid[i]];
+        auto try_swap = [&](uint32_t j) -> bool {
+            if (j == i || tg[j] == tg[i]) return false;
             swap(tg[i], tg[j]);
-            if (valid(i) && valid(j)) ok = true; else swap(tg[i], tg[j]);
-        }
-        if (ok) repaired++; else { drop[i] = 1; dropped++; }
+            if (valid(i) && valid(j)) return true;
+            swap(tg[i], tg[j]); return false;
+        };
+        for (int tr = 0; tr < max_tries; tr++) if (try_swap(S[rng() % S.size()])) return true;
+        const size_t first = rng() % S.size();
+        for (size_t k = 0; k < S.size(); k++) if (try_swap(S[(first + k) % S.size()])) return true;
+        return false;
+    };
+    vector<uint32_t> failed;
+    for (uint32_t i : badlist) {
+        if (valid(i) || repair(i)) repaired++;        // valid(i): an earlier repair fixed it
+        else failed.push_back(i);
+    }
+    for (uint32_t i : failed) {                       // second pass: later repairs may have opened a partner
+        if (valid(i) || repair(i)) repaired++; else { drop[i] = 1; dropped++; }
     }
     ofstream out(fo); out << "source,target\n"; size_t written = 0, changed = 0;
     for (size_t p = 0; p < E; p++) if (!drop[p]) { out << sr[p] << ',' << tg[p] << '\n'; written++; }
