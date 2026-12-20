@@ -1,4 +1,5 @@
 #!/bin/sh
+module purge && module load gcc/13.3.0 openmpi/5.0.1
 rm ./abm
 rm -r build
 mkdir build
