@@ -63,7 +63,7 @@ All are CSV with a header row. The ID column in every node-level file is `node_i
 | `recency_table` | `diff,count` | Number of citations at each age in years. Age 0 is ignored (same-year citations are a separate quota). With `unbinned_age_sampling=true` it is used as a per-year probability table. |
 | `out_degree_bag` | `node_id,out_degree` | Empirical out-degrees; each new paper draws its number of references from this bag. |
 | `num_authors_bag` | `pubmed_id,author_count` | Empirical author counts; each new paper draws its number of authors from this bag. |
-| `planted_nodes` | see [CantataS README](CANTATAS_README.md) | Optional hand-specified agents. Empty for none. |
+| `planted_nodes` | see [CantataS README](CANTATAS_README.md) | Optional hand-specified agents. Empty for none. A `generator_node` column fixes an agent's generator paper (a `node_id` published in an earlier year; `-1` = choose as usual). It overrides random, non-random and cartel generator selection, and the run stops if the paper does not exist yet. |
 | `clonal_cartel_agent_file` | see [CantataS README](CANTATAS_README.md) | Optional attributes for clonal cartel agents. Empty for none. |
 
 ## 4. Option reference

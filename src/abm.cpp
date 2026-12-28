@@ -124,7 +124,9 @@ ABM::PlantNodes(Graph *graph, std::span<double> pa_weight_span,
           {"cluster_id",
            {"int", (void *)(this->planted_cluster_id_vec.data())}},
           {"community_assignment",
-           {"int", (void *)(this->planted_cluster_id_vec.data())}}};
+           {"int", (void *)(this->planted_cluster_id_vec.data())}},
+          {"generator_node",
+           {"int", (void *)(this->planted_generator_node_vec.data())}}};
   this->planted_nodes_line_number_map.clear();
   pcg32 &generator = Utils::GetThreadLocalPRNG();
   for (int current_relative_year = 0;
@@ -922,6 +924,7 @@ void ABM::InitializeSimulation() {
   this->fitness_peak_duration_vec.assign(added_size, -1);
   this->planted_author_id_vec.assign(added_size, -1);
   this->planted_cluster_id_vec.assign(added_size, -1);
+  this->planted_generator_node_vec.assign(added_size, -1);
   if (!this->weight_means.empty()) {
     MetricsEngine::PopulateDirichletWeightSpans(
         this->pa_weight_vec, this->fit_weight_vec, this->num_authors_weight_vec,
@@ -1247,8 +1250,27 @@ void ABM::RunSimulationLoop() {
 
         double new_node_non_random_draw =
             non_random_generator_uniform_distribution(generator);
-        // if author part of cartel, pick randomly from cartel list
-        if (this->graph->GetCartelID(author_id) > 0) {
+        int planted_generator =
+            this->planted_nodes_line_number_map.contains(weight_span_index)
+                ? this->planted_generator_node_vec[weight_span_index]
+                : -1;
+        // a planted agent with a generator_node uses that paper, ahead of any
+        // other selection rule; it must have been published in an earlier year
+        if (planted_generator != -1) {
+          if (!this->graph->GetNodeSet().contains(planted_generator) ||
+              this->graph->GetYear(planted_generator) >= current_year) {
+            const std::string message =
+                "planted generator_node " + std::to_string(planted_generator) +
+                " is not a paper published before year " +
+                std::to_string(current_year);
+            this->logger.WriteToLogFile(message, Log::error);
+            std::cerr << message << std::endl;
+            std::exit(1);
+          }
+          this->UpdateGraphAttributesGeneratorNodes(
+              this->graph, new_node, {planted_generator}, explicit_cluster_id);
+        } else if (this->graph->GetCartelID(author_id) > 0) {
+          // author part of cartel: pick randomly from cartel list
           std::vector<int> cartel_generator_nodes =
               this->GetCartelGeneratorNodes(this->graph, author_id);
           std::vector<int> generator_nodes =
