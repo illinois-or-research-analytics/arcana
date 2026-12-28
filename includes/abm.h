@@ -401,7 +401,8 @@ public:
   Description: Triggers the initial population of fitness metadata (peak value,
   lag duration) for all nodes pre-existing in the empirical base graph.
   */
-  void InitializeFitness(Graph *graph);
+  // Unused, see the note at AssignPeakFitnessValues below.
+  // void InitializeFitness(Graph *graph);
   /*
   Input: Graph *graph, const std::vector<int> &new_nodes_vec
   Output: void
@@ -612,41 +613,44 @@ public:
     }
   }
 
-  template <typename T>
-  void AssignPeakFitnessValues(Graph *graph, const T &container) {
-    pcg32 &generator = Utils::GetThreadLocalPRNG();
-    /*
-    std::vector<double> fitness_probabilities;
-    double fitness_probabilities_sum = 0.0;
-    for(int i = this->fitness_value_min; i <  this->fitness_value_max + 1; i ++)
-    { double scale_factor = 6.3742991333; double constant = 0.072; double
-    exponent = -1.634; double current_fitness_probability = scale_factor *
-    constant * pow(i, exponent);
-        fitness_probabilities.push_back(current_fitness_probability);
-        fitness_probabilities_sum += current_fitness_probability;
-    }
-
-    for(size_t i = 0; i < fitness_probabilities.size(); i ++) {
-        fitness_probabilities[i] /= fitness_probabilities_sum;
-    }
-
-    std::discrete_distribution<int>
-    int_discrete_distribution(fitness_probabilities.begin(),
-    fitness_probabilities.end());
-    */
-    for (auto const &node : container) {
-      double fitness_uniform =
-          this->fitness_value_uniform_distribution(generator);
-      double adjusted_alpha = this->fitness_alpha + 1;
-      double base_left = (pow(this->fitness_value_max, adjusted_alpha) -
-                          pow(this->fitness_value_min, adjusted_alpha)) *
-                         fitness_uniform;
-      double base_right = pow(this->fitness_value_min, adjusted_alpha);
-      double exponent = 1.0 / adjusted_alpha;
-      int fitness_power = std::round(pow(base_left + base_right, exponent));
-      graph->SetFitnessPeakValue(node, fitness_power);
-    }
-  }
+  // UNUSED, commented out 2026-12-28. Agent fitness is drawn in MetricsEngine::PopulateFitnessSpans
+  // (src/metrics_engine.cpp), which truncates the power-law sample to an integer. This second version
+  // rounded instead (about 56% of draws equal to 1, against 75%), and nothing called it.
+  // template <typename T>
+  // void AssignPeakFitnessValues(Graph *graph, const T &container) {
+  //   pcg32 &generator = Utils::GetThreadLocalPRNG();
+  //   /*
+  //   std::vector<double> fitness_probabilities;
+  //   double fitness_probabilities_sum = 0.0;
+  //   for(int i = this->fitness_value_min; i <  this->fitness_value_max + 1; i ++)
+  //   { double scale_factor = 6.3742991333; double constant = 0.072; double
+  //   exponent = -1.634; double current_fitness_probability = scale_factor *
+  //   constant * pow(i, exponent);
+  //       fitness_probabilities.push_back(current_fitness_probability);
+  //       fitness_probabilities_sum += current_fitness_probability;
+  //   }
+  //
+  //   for(size_t i = 0; i < fitness_probabilities.size(); i ++) {
+  //       fitness_probabilities[i] /= fitness_probabilities_sum;
+  //   }
+  //
+  //   std::discrete_distribution<int>
+  //   int_discrete_distribution(fitness_probabilities.begin(),
+  //   fitness_probabilities.end());
+  //   */
+  //   for (auto const &node : container) {
+  //     double fitness_uniform =
+  //         this->fitness_value_uniform_distribution(generator);
+  //     double adjusted_alpha = this->fitness_alpha + 1;
+  //     double base_left = (pow(this->fitness_value_max, adjusted_alpha) -
+  //                         pow(this->fitness_value_min, adjusted_alpha)) *
+  //                        fitness_uniform;
+  //     double base_right = pow(this->fitness_value_min, adjusted_alpha);
+  //     double exponent = 1.0 / adjusted_alpha;
+  //     int fitness_power = std::round(pow(base_left + base_right, exponent));
+  //     graph->SetFitnessPeakValue(node, fitness_power);
+  //   }
+  // }
 
 protected:
   std::string edgelist;
