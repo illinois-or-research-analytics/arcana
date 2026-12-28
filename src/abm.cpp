@@ -80,11 +80,12 @@ std::vector<int> ABM::ReverseMapping(const std::vector<int> &mapping) {
   return reverse_mapping;
 }
 
-void ABM::InitializeFitness(Graph *graph) {
-  this->AssignPeakFitnessValues(graph, graph->GetNodeSet());
-  this->AssignFitnessLagDuration(graph, graph->GetNodeSet());
-  this->AssignFitnessPeakDuration(graph, graph->GetNodeSet());
-}
+// UNUSED, commented out 2026-12-28: nothing called this. See the note at AssignPeakFitnessValues in includes/abm.h.
+// void ABM::InitializeFitness(Graph *graph) {
+//   this->AssignPeakFitnessValues(graph, graph->GetNodeSet());
+//   this->AssignFitnessLagDuration(graph, graph->GetNodeSet());
+//   this->AssignFitnessPeakDuration(graph, graph->GetNodeSet());
+// }
 
 std::unordered_map<int, int>
 ABM::PlantNodes(Graph *graph, std::span<double> pa_weight_span,
