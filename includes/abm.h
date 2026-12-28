@@ -152,6 +152,7 @@ public:
   std::vector<int> fitness_peak_duration_vec;
   std::vector<int> planted_author_id_vec;
   std::vector<int> planted_cluster_id_vec;
+  std::vector<int> planted_generator_node_vec;
 
 public:
   ABM(const SimulationConfig &config)

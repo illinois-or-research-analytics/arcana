@@ -1,0 +1,68 @@
+#!/bin/bash
+# One ARCANA run on the Illinois Campus Cluster scavenger partition (jobs can be pre-empted).
+#
+# Submit from the run folder, which holds config.ini:   sbatch arcana_run_scavenger.sbatch
+#
+# Pre-emption policy: requeue, no checkpoint. A run is about 1 to 3 minutes (build plus simulation), so a
+# pre-empted run is thrown away and started again from clean output. The cluster sends SIGHUP 2 minutes before
+# it kills the job; the trap below kills the simulation, empties output/ and requeues the job.
+# A run is complete only when output/FINISHED exists: never use a network without it.
+#
+#SBATCH --job-name=arcana
+#SBATCH --partition=scavenger
+#SBATCH --account=chackoge-ic
+#SBATCH --requeue
+#SBATCH --open-mode=append
+#SBATCH --exclusive
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=32
+#SBATCH --time=00:30:00
+#SBATCH --output=slurm-%j.out
+
+SRC=/projects/illinois/eng/cs/chackoge/illinoiscomputes/arcana/arcana_code   # clone of a tagged ARCANA release, after setup.sh
+RUN=$(pwd)
+OUTPUT=${RUN}/output
+BUILD=/tmp/$USER/arcana_build_${SLURM_JOB_ID:-manual}
+DB=/tmp/$USER/ladybug_data_${SLURM_JOB_ID:-manual}
+ABM_PID=""
+
+requeue_on_hup() {
+  echo "$(date) SIGHUP (pre-emption warning): stopping the run and requeueing job ${SLURM_JOB_ID}"
+  [ -n "${ABM_PID}" ] && kill -KILL "${ABM_PID}" 2>/dev/null
+  rm -rf "${BUILD}" "${DB}" "${OUTPUT}"
+  scontrol requeue "${SLURM_JOB_ID}"
+  exit 0
+}
+trap requeue_on_hup HUP
+
+echo "$(date) start, restart count ${SLURM_RESTART_COUNT:-0}"
+rm -rf "${OUTPUT}" "${DB}"          # a requeued job starts from clean output
+mkdir -p "${OUTPUT}" "${DB}"
+
+module purge
+module load gcc/13.3.0 openmpi/5.0.1
+export OMP_NUM_THREADS=32
+export OMP_PROC_BIND=spread
+export OMP_PLACES=threads
+unset OMPI_MCA_ras_base_verbose
+
+mkdir -p "${BUILD}" && cd "${BUILD}" || exit 1
+cmake -DCMAKE_BUILD_TYPE=Release "${SRC}" && make -j 32 || { echo "build failed"; exit 1; }
+cd "${RUN}"
+
+# run in the background so that the shell can react to SIGHUP while waiting
+/usr/bin/time -v "${BUILD}/bin/abm" --config ./config.ini --db-path "${DB}" \
+  2>"${OUTPUT}/abm.err" 1>"${OUTPUT}/abm.out" &
+ABM_PID=$!
+wait "${ABM_PID}"
+STATUS=$?
+
+rm -rf "${BUILD}" "${DB}"
+if [ "${STATUS}" -eq 0 ] && [ -s "${OUTPUT}/nodelist.csv" ] && [ -s "${OUTPUT}/edgelist.csv" ]; then
+  touch "${OUTPUT}/FINISHED"
+  echo "$(date) finished"
+else
+  echo "$(date) abm exited with status ${STATUS}; no FINISHED marker"
+  exit "${STATUS}"
+fi
