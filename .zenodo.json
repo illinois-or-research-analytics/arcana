@@ -1,0 +1,13 @@
+{
+  "title": "ARCANA: an agent-based model of citation networks",
+  "upload_type": "software",
+  "description": "ARCANA is an agent-based model of citation networks. It is derived from CantataS.",
+  "creators": [
+    {"name": "Chacko, George"},
+    {"name": "Kohli, Hemank"}
+  ],
+  "license": "mit",
+  "related_identifiers": [
+    {"identifier": "https://github.com/illinois-or-research-analytics/cantatas/tree/c69b316", "relation": "isDerivedFrom", "resource_type": "software"}
+  ]
+}
